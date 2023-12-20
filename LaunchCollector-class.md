@@ -1,0 +1,1 @@
+This page talks about the program defined in Java that is responsible for launching a Docker container, collecting data from certain directories within the container, and transferring it to a local directory.
