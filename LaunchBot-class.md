@@ -1,0 +1,1 @@
+This page shows information about the program defined in Java that has as its main purpose the loading and execution of a bot, serving as an entry point for the configuration and launching of the bot in the environment.
