@@ -1,0 +1,1 @@
+This page explains the program defined in Java responsible for performing the initial configuration process for the application, generating different files and configurations necessary for the correct launching of BOTICA.
