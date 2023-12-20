@@ -1,0 +1,1 @@
+This page informs about the Launcher classes defined in BOTICA, which are of vital importance in the architecture of a bot system for task automation. In a nutshell, these classes allow users to define the specific execution logic for the different types of bots they have defined.
