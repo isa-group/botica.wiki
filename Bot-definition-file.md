@@ -1,0 +1,1 @@
+This page describes the bot definition file, which provides a structured and configurable framework for specifying different types of bots, each designed to fulfill a specific use case within the system.
