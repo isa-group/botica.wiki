@@ -50,3 +50,13 @@ public class CustomBotLauncher extends AbstractLauncher {
     } 
 }
 ```
+
+Among the key elements found in the code extract, the following are worth mentioning:
+
+* **Constructor**: always receives the publication key, publication order and bot-specific properties as parameters.
+* **_botAction()_ method**: Contains the core logic of the action that the bot will perform. The specific task associated to the bot type is implemented here.
+* **_createMessage()_ method**: Defines the creation of the message to be sent to the messaging broker upon completion of the bot action. It includes relevant information for the communication, such as specific keys or required data.
+
+## Access to properties
+
+Each implementation of the Launcher class has access to the properties defined in the bot properties file through the botProperties variable. This allows users to customize and configure the bot action according to their requirements.
