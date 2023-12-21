@@ -49,4 +49,14 @@ This method is responsible for connecting the bot to RabbitMQ, configuring the c
 
 ## CollectorLoader class
 
+The class contains a series of attributes that store information related to the configuration and characteristics of the collector bot. Among the different attributes we find:
+
+* **pathsToObserve**: List of paths to be observed and collected within the container.
+* **localPathToCopy**: Local path where the data collected from the container will be copied.
+* **containerName**: Name of the Docker container to be launched.
+* **imageName**: Name of the Docker image that will be used to create the container.
+* **windowsDockerHost**: Address of the Docker host to use, specifically for Windows environments.
+* **initialDelayToCollect**: Initial delay, in seconds, before the scheduled collection begins.
+* **periodToCollect**: Period, in seconds, between scheduled collection runs.
+
 ## Configuration class
