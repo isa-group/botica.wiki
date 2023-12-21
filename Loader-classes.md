@@ -60,3 +60,11 @@ The class contains a series of attributes that store information related to the 
 * **periodToCollect**: Period, in seconds, between scheduled collection runs.
 
 ## Configuration class
+
+The class contains a series of attributes that store information related to the generation of files necessary for the correct execution of BOTICA. Among the different attributes we find:
+
+* :
+* :
+* :
+* :
+* :
