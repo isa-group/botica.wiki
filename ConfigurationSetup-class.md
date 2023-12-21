@@ -55,48 +55,48 @@ _ConfigurationSetup_ acts as an initialization script that calls several static 
 
 * <ins>createBotPropertiesFiles method</ins>: 
 
-    * **Input**: BOTS_DEFINITION_PATH, as the path where the bot definition file is located, and BOTS_PROPERTIES_PATH, as the path where the properties files of each generated bot will be stored. 
+    * **Input**: _bots.definition.path_, as the path where the bot definition file is located, and _bots.properties.path_, as the path where the properties files of each generated bot will be stored. 
     * **Action**: Reads the bot definitions from the specified file, processes the information, and creates properties files for each bot. 
     * **Result**: Individual property files for each bot, which are generated in the specified location.
 
 * <ins>createRabbitMQConfigFile method</ins>: 
 
-    * **Input**: RABBITMQ_EXCHANGE and RABBITMQ_CONFIGURATION_PATH are parameters specifying the name of the RabbitMQ exchange and the path where the broker configuration file will be generated, respectively.
+    * **Input**: _rabbitmq.exchange_ and _rabbitmq.configuration.path_ are parameters specifying the name of the RabbitMQ exchange and the path where the broker configuration file will be generated, respectively.
     * **Action**: Creates a JSON configuration file for RabbitMQ with the appropriate settings.
     * **Result**: A RabbitMQ configuration file is generated at the specified location.
 
 * <ins>createRabbitMQConnectionFile method</ins>: 
 
-    * **Input**: RABBITMQ_CONNECTION_PATH, specifies the path where to generate the RabbitMQ connection file, and the parameters RABBITMQ_USERNAME, RABBITMQ_PASSWORD, RABBITMQ_HOST, RABBITMQ_PORT, and RABBITMQ_EXCHANGE refer to information for the connection to the messaging broker.
+    * **Input**: _rabbitmq.connection.path_, specifies the path where to generate the RabbitMQ connection file, and the parameters _rabbitmq.username_, _rabbitmq.password_, _rabbitmq.host_, _rabbitmq.port_, and _rabbitmq.exchange_ refer to information for the connection to the messaging broker.
     * **Action**: Creates a RabbitMQ connection file with the provided information.
     * **Result**: A RabbitMQ connection file is generated at the specified location.
 
 * <ins>createDockerCompose method</ins>: 
 
-    * **Input**: DOCKER_COMPOSE_PATH is the path where the docker-compose file will be generated.
+    * **Input**: _docker.compose.path_ is the path where the docker-compose file will be generated.
     * **Action**: Creates a docker-compose file that defines services for RabbitMQ and for each bot, as well as network and volume configurations.
     * **Result**: A docker-compose file is generated at the specified location.
 
 * <ins>createDummyDockerfile method</ins>: 
 
-    * **Input**: DUMMY_DOCKERFILE_PATH is the path where the Dockerfile for the Dummy service will be generated.
+    * **Input**: _dummy.dockerfile.path_ is the path where the Dockerfile for the Dummy service will be generated.
     * **Action**: Creates a Dockerfile for the Dummy service with basic configurations.
     * **Result**: A Dockerfile is generated for the Dummy service at the specified location.
 
 * <ins>createBoticaDockerfile method</ins>: 
 
-    * **Input**: BOTICA_DOCKERFILE_PATH and JAR_FILE_NAME are parameters that specify the path where the Dockerfile will be generated for launching bots using BOTICA and the name of the bot JAR file, respectively.
+    * **Input**: _botica.dockerfile.path_ and _jar.file.name_ are parameters that specify the path where the Dockerfile will be generated for launching bots using BOTICA and the name of the bot JAR file, respectively.
     * **Action**: Create a Dockerfile specifically for launching the bots with the necessary configurations to build the Docker image.
     * **Result**: A Dockerfile is generated for launching the bots in the specified location.
 
 * <ins>createInitVolumeScript method</ins>: 
 
-    * **Input**: INIT_VOLUME_SCRIPT_PATH is the path where the volume initialization script will be generated.
+    * **Input**: _init.volume.script.path_ is the path where the volume initialization script will be generated.
     * **Action**: Creates a Bash script that initializes a Docker volume, copying necessary files.
     * **Result**: A volume initialization script is generated at the specified location.
 
 * <ins>createMainScript method</ins>: 
 
-    * **Input**: MAIN_LAUNCH_SCRIPT, DUMMY_DOCKERFILE_PATH, INIT_VOLUME_SCRIPT_PATH, DOCKER_COMPOSE_PATH, BOTICA_DOCKERFILE_PATH, and BOTICA_IMAGE_NAME are parameters that specify the path where the main script will be generated, the path to the Dockerfile Dummy file, the path to the volume initialization script, the path to the docker-compose file, the path to the Dockerfile to create the image that will launch the bots, and the name of that image, respectively.
+    * **Input**: _main.launch.script_, _dummy.dockerfile.path_, _init.volume.script.path_, _docker.compose.path_, _botica.dockerfile.path_, and _botica.image.name_ are parameters that specify the path where the main script will be generated, the path to the Dockerfile Dummy file, the path to the volume initialization script, the path to the docker-compose file, the path to the Dockerfile to create the image that will launch the bots, and the name of that image, respectively.
     * **Action**: Creates a main script that executes steps to build Docker images, start the volume and execute the docker-compose file.
     * **Result**: A main script is generated at the specified location.
