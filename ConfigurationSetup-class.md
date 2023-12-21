@@ -61,42 +61,42 @@ _ConfigurationSetup_ acts as an initialization script that calls several static 
 
 * <ins>createRabbitMQConfigFile method</ins>: 
 
-    * **Input**: 
-    * **Action**: 
-    * **Result**: 
+    * **Input**: RABBITMQ_EXCHANGE and RABBITMQ_CONFIGURATION_PATH are parameters specifying the name of the RabbitMQ exchange and the path where the broker configuration file will be generated, respectively.
+    * **Action**: Creates a JSON configuration file for RabbitMQ with the appropriate settings.
+    * **Result**: A RabbitMQ configuration file is generated at the specified location.
 
 * <ins>createRabbitMQConnectionFile method</ins>: 
 
-    * **Input**: 
-    * **Action**: 
-    * **Result**: 
+    * **Input**: RABBITMQ_CONNECTION_PATH, specifies the path where to generate the RabbitMQ connection file, and the parameters RABBITMQ_USERNAME, RABBITMQ_PASSWORD, RABBITMQ_HOST, RABBITMQ_PORT, and RABBITMQ_EXCHANGE refer to information for the connection to the messaging broker.
+    * **Action**: Creates a RabbitMQ connection file with the provided information.
+    * **Result**: A RabbitMQ connection file is generated at the specified location.
 
 * <ins>createDockerCompose method</ins>: 
 
-    * **Input**: 
-    * **Action**: 
-    * **Result**: 
+    * **Input**: DOCKER_COMPOSE_PATH is the path where the docker-compose file will be generated.
+    * **Action**: Creates a docker-compose file that defines services for RabbitMQ and for each bot, as well as network and volume configurations.
+    * **Result**: A docker-compose file is generated at the specified location.
 
 * <ins>createDummyDockerfile method</ins>: 
 
-    * **Input**: 
-    * **Action**: 
-    * **Result**: 
+    * **Input**: DUMMY_DOCKERFILE_PATH is the path where the Dockerfile for the Dummy service will be generated.
+    * **Action**: Creates a Dockerfile for the Dummy service with basic configurations.
+    * **Result**: A Dockerfile is generated for the Dummy service at the specified location.
 
 * <ins>createBoticaDockerfile method</ins>: 
 
-    * **Input**: 
-    * **Action**: 
-    * **Result**: 
+    * **Input**: BOTICA_DOCKERFILE_PATH and JAR_FILE_NAME are parameters that specify the path where the Dockerfile will be generated for launching bots using BOTICA and the name of the bot JAR file, respectively.
+    * **Action**: Create a Dockerfile specifically for launching the bots with the necessary configurations to build the Docker image.
+    * **Result**: A Dockerfile is generated for launching the bots in the specified location.
 
 * <ins>createInitVolumeScript method</ins>: 
 
-    * **Input**: 
-    * **Action**: 
-    * **Result**: 
+    * **Input**: INIT_VOLUME_SCRIPT_PATH is the path where the volume initialization script will be generated.
+    * **Action**: Creates a Bash script that initializes a Docker volume, copying necessary files.
+    * **Result**: A volume initialization script is generated at the specified location.
 
 * <ins>createMainScript method</ins>: 
 
-    * **Input**: 
-    * **Action**: 
-    * **Result**: 
+    * **Input**: MAIN_LAUNCH_SCRIPT, DUMMY_DOCKERFILE_PATH, INIT_VOLUME_SCRIPT_PATH, DOCKER_COMPOSE_PATH, BOTICA_DOCKERFILE_PATH, and BOTICA_IMAGE_NAME are parameters that specify the path where the main script will be generated, the path to the Dockerfile Dummy file, the path to the volume initialization script, the path to the docker-compose file, the path to the Dockerfile to create the image that will launch the bots, and the name of that image, respectively.
+    * **Action**: Creates a main script that executes steps to build Docker images, start the volume and execute the docker-compose file.
+    * **Result**: A main script is generated at the specified location.
