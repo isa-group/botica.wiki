@@ -20,3 +20,31 @@ The class allows to indicate the path where a configuration file containing the 
 * **Path for the volume initialization script** (_init.volume.script.path_): Specifies the path where the script used to initialize the volume with the necessary data will be stored.
 * **BOTICA image name** (_botica.image.name_): The name to be used for the BOTICA image.
 * **Path for the main launching script** (_main.launch.script_): The path where the script used to launch the BOTICA bots will be stored.
+
+### Example of the file content
+
+The following is an example of a configuration file, with the properties mentioned above.
+
+```properties
+bots.definition.path=src/main/java/com/restestica/bots/bots-definition.json
+bots.properties.path=src/main/resources/ConfigurationFiles/
+
+rabbitmq.username=admin
+rabbitmq.password=testing1
+rabbitmq.host=rabbitmq
+rabbitmq.port=5672
+rabbitmq.exchange=restest_exchange
+
+rabbitmq.configuration.path=rabbitmq/definitions.json
+rabbitmq.connection.path=rabbitmq/server-config.json
+
+docker.compose.path=docker-compose.yml
+
+dummy.dockerfile.path=docker/Dockerfile
+botica.dockerfile.path=Dockerfile
+jar.file.name=restestica
+
+init.volume.script.path=docker/init-volume.sh
+botica.image.name=bot-ica
+main.launch.script=launch_botica.sh
+```
