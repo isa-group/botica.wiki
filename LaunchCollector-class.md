@@ -30,7 +30,7 @@ period.to.collect=60
 
 ## Class operation
 
-As already discussed the LaunchCollector class's main purpose is to facilitate the collection of data from specific paths within a Docker container. The following is the general operation followed by the class:
+As already discussed the _LaunchCollector_ class's main purpose is to facilitate the collection of data from specific paths within a Docker container. The following is the general operation followed by the class:
 
 1. **Launch container**: Uses the _CollectorUtils_ class to launch a Docker container specified by the image name (image.name). The container is launched with a shared volume path and a command that keeps the container running.
 2. **Scheduled collection start**: Uses the _CollectorUtils_ class to start a scheduled task that performs data collection at regular intervals. The scheduled task is executed with an initial delay (initial-delay.to.collect) and a specific collection period (period.to.collect).
