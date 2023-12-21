@@ -53,24 +53,50 @@ main.launch.script=launch_botica.sh
 
 _ConfigurationSetup_ acts as an initialization script that calls several static methods of the CreateConfiguration class to configure and launch a Docker container-based system that communicates using RabbitMQ. Below is a description of each of the methods used:
 
-* <ins>Method createBotPropertiesFiles</ins>: 
+* <ins>createBotPropertiesFiles method</ins>: 
 
     * **Input**: BOTS_DEFINITION_PATH, as the path where the bot definition file is located, and BOTS_PROPERTIES_PATH, as the path where the properties files of each generated bot will be stored. 
     * **Action**: Reads the bot definitions from the specified file, processes the information, and creates properties files for each bot. 
     * **Result**: Individual property files for each bot, which are generated in the specified location.
 
+* <ins>createRabbitMQConfigFile method</ins>: 
 
+    * **Input**: 
+    * **Action**: 
+    * **Result**: 
 
-* <ins>Method createBotPropertiesFiles</ins>: 
+* <ins>createRabbitMQConnectionFile method</ins>: 
 
-    * **Input**: BOTS_DEFINITION_PATH, as the path where the bot definition file is located, and BOTS_PROPERTIES_PATH, as the path where the properties files of each generated bot will be stored. 
-    * **Action**: Reads the bot definitions from the specified file, processes the information, and creates properties files for each bot. 
-    * **Result**: Individual property files for each bot, which are generated in the specified location.
+    * **Input**: 
+    * **Action**: 
+    * **Result**: 
 
+* <ins>createDockerCompose method</ins>: 
 
+    * **Input**: 
+    * **Action**: 
+    * **Result**: 
 
-* <ins>Method createBotPropertiesFiles</ins>: 
+* <ins>createDummyDockerfile method</ins>: 
 
-    * **Input**: BOTS_DEFINITION_PATH, as the path where the bot definition file is located, and BOTS_PROPERTIES_PATH, as the path where the properties files of each generated bot will be stored. 
-    * **Action**: Reads the bot definitions from the specified file, processes the information, and creates properties files for each bot. 
-    * **Result**: Individual property files for each bot, which are generated in the specified location.
+    * **Input**: 
+    * **Action**: 
+    * **Result**: 
+
+* <ins>createBoticaDockerfile method</ins>: 
+
+    * **Input**: 
+    * **Action**: 
+    * **Result**: 
+
+* <ins>createInitVolumeScript method</ins>: 
+
+    * **Input**: 
+    * **Action**: 
+    * **Result**: 
+
+* <ins>createMainScript method</ins>: 
+
+    * **Input**: 
+    * **Action**: 
+    * **Result**: 
