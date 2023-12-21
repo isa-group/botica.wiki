@@ -49,6 +49,8 @@ This method is responsible for connecting the bot to RabbitMQ, configuring the c
 
 ## CollectorLoader class
 
+### Class attributes
+
 The class contains a series of attributes that store information related to the configuration and characteristics of the collector bot. Among the different attributes we find:
 
 * **pathsToObserve**: List of paths to be observed and collected within the container.
@@ -61,10 +63,23 @@ The class contains a series of attributes that store information related to the 
 
 ## Configuration class
 
+### Class attributes
+
 The class contains a series of attributes that store information related to the generation of files necessary for the correct execution of BOTICA. Among the different attributes we find:
 
-* :
-* :
-* :
-* :
-* :
+* **botsDefinitionPath**: Path to read the bots definition file.
+* **botsPropertiesPath**: Path to store the bots properties files generated.
+* **rabbitMQUsername**: RabbitMQ username for the connection between bots and RabbitMQ.
+* **rabbitMQPassword**: RabbitMQ password for the connection between bots and RabbitMQ.
+* **rabbitMQHost**: RabbitMQ host address for the connection between bots and RabbitMQ.
+* **rabbitMQPort**: RabbitMQ port for the connection between bots and RabbitMQ.
+* **rabbitMQExchange**: Name of the RabbitMQ exchange for the connection between bots and RabbitMQ.
+* **rabbitMQConfigurationPath**: Path to store the configuration file of the RabbitMQ broker.
+* **rabbitMQConnectionPath**: Path to store the connection file of the RabbitMQ broker.
+* **dockerComposePath**: Path to store the docker compose file generated to deploy the bots.
+* **dummyDockerfilePath**: Path to store the dummy Dockerfile used to create the volume.
+* **boticaDockerfilePath**: Path to store the Dockerfile used to create the BOTICA image.
+* **jarFileName**: Name of the JAR file generated, used to launch the BOTICA bots and configure the network and shared volume.
+* **initVolumeScriptPath**: Path to store the script used to initialize the volume with the necessary data.
+* **boticaImageName**: Name to use for the BOTICA image.
+* **mainLaunchScript**: Path to store the script used to launch the BOTICA bots.
