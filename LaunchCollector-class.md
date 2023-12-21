@@ -9,8 +9,8 @@ The class allows to indicate the path where a configuration file containing the 
 * **Image name** (_image.name_): The user must provide the name of the Docker image that will be used to create the container. 
 * **Container name** (_container.name_): The user must provide the name of the Docker container to be created from the given image.
 * **Docker host address for Windows** (_windows.docker.host_): For Windows environments, the user must specify the Docker host address. 
-* **Initial delay to collect** (_initial-delay.to.collect_): The user can set the initial delay before the scheduled collection begins. 
-* **Period to collect** (_period.to.collect_): Specifies the period between scheduled collection runs.
+* **Initial delay to collect** (_initial-delay.to.collect_): The user can set the initial delay, in seconds, before the scheduled collection begins. 
+* **Period to collect** (_period.to.collect_): Specifies the period, in seconds, between scheduled collection runs.
 
 ### Example of the file content
 
