@@ -43,6 +43,10 @@ The class contains a series of attributes that store information related to the 
 * **queueByBot**: Indicates if a specific queue should be created for the bot.
 * **botProperties**: It is an object of type Properties that stores the specific properties of the bot. It is used to manage additional properties not directly captured by the individual attributes of the class.
 
+### **connectBotToRabbit** method
+
+This method is responsible for connecting the bot to RabbitMQ, configuring the connection and handling exceptions in case of error.
+
 ## CollectorLoader class
 
 ## Configuration class
