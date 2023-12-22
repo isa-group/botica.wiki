@@ -49,6 +49,8 @@ This method is responsible for connecting the bot to RabbitMQ, configuring the c
 
 ## CollectorLoader class
 
+This class is in charge of loading the data collector configuration from a configuration file.
+
 ### Class attributes
 
 The class contains a series of attributes that store information related to the configuration and characteristics of the collector bot. Among the different attributes we find:
@@ -63,6 +65,8 @@ The class contains a series of attributes that store information related to the 
 
 ## Configuration class
 
+This class is intended to load the configuration related to the generation of the files and directories needed to successfully launch the infrastructure associated with BOTICA, such as RabbitMQ and Docker.
+
 ### Class attributes
 
 The class contains a series of attributes that store information related to the generation of files necessary for the correct execution of BOTICA. Among the different attributes we find:
@@ -76,7 +80,7 @@ The class contains a series of attributes that store information related to the 
 * **rabbitMQExchange**: Name of the RabbitMQ exchange for the connection between bots and RabbitMQ.
 * **rabbitMQConfigurationPath**: Path to store the configuration file of the RabbitMQ broker.
 * **rabbitMQConnectionPath**: Path to store the connection file of the RabbitMQ broker.
-* **dockerComposePath**: Path to store the docker compose file generated to deploy the bots.
+* **dockerComposePath**: Path to store the docker-compose file generated to deploy the bots.
 * **dummyDockerfilePath**: Path to store the dummy Dockerfile used to create the volume.
 * **boticaDockerfilePath**: Path to store the Dockerfile used to create the BOTICA image.
 * **jarFileName**: Name of the JAR file generated, used to launch the BOTICA bots and configure the network and shared volume.
