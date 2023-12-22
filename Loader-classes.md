@@ -63,7 +63,7 @@ The class contains a series of attributes that store information related to the 
 * **initialDelayToCollect**: Initial delay, in seconds, before the scheduled collection begins.
 * **periodToCollect**: Period, in seconds, between scheduled collection runs.
 
-## Configuration class
+## ConfigurationLoader class
 
 This class is intended to load the configuration related to the generation of the files and directories needed to successfully launch the infrastructure associated with BOTICA, such as RabbitMQ and Docker.
 
