@@ -1,5 +1,5 @@
 1. [Home](https://github.com/migromarj/BOTICA/wiki)
-2. [BOTICA Overview](https://github.com/migromarj/BOTICA/wiki)
+2. [BOTICA Overview](https://github.com/migromarj/BOTICA/wiki/BOTICA-overview)
 3. User manual
     1. [Bot definition file](https://github.com/migromarj/BOTICA/wiki/Bot-definition-file)
     2. [LaunchBot class](https://github.com/migromarj/BOTICA/wiki/LaunchBot-class)
