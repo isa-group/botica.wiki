@@ -4,7 +4,15 @@
 
 The interactions between the different objects involved in the launching of BOTICA are described in detail in the following steps:
 
-
+1. **User** starts the process by compiling the **source code**.
+2. After the **source code** is compiled, the project compilation is returned to the **user** in .jar format.
+3. The **user** executes the BOTICA configuration process by invoking the **ConfigurationSetup class**.
+4. The **ConfigurationSetup class** generates the files necessary for the execution of the project, so that they are available to the **user**.
+5. The **user** runs the **launch script**, which initializes the **Docker volume**.
+6. The D**ocker volume** is initialized with the directories required for operations, and the **user** is informed about the successful initialization.
+7. Once the **Docker volume** is initialized, the **launch script** proceeds to run the generated **Docker Compose file** to run the defined services (bots).
+8. It is confirmed that the services (bots) are running, making use of the shared volume.
+9. Once all the contents of the **launch script** have been executed, the **user** is informed that the BOTICA environment is running, indicating that the services (bots) are operational and using the shared volume.
 
 ### Sequence diagram
 
