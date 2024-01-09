@@ -5,6 +5,7 @@
     2. [LaunchBot class](https://github.com/migromarj/BOTICA/wiki/LaunchBot-class)
     3. [ConfigurationSetup class](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class)
     4. [LaunchCollector class](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class)
+    5. [Example of Use](https://github.com/migromarj/BOTICA/wiki/Example-of-use)
 4. Developer's guide
     1. [Launcher classes](https://github.com/migromarj/BOTICA/wiki/Launcher-classes)
     2. [Loader classes](https://github.com/migromarj/BOTICA/wiki/Loader-classes)
