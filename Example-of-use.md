@@ -1,6 +1,6 @@
 This page shows an example of the use of the BOTICA architecture, starting from a [base BOTICA template for Java](https://github.com/migromarj/BOTICA-java-template).
 
-## 1. Creation of a [bot definition file](https://github.com/migromarj/BOTICA/wiki/Bot-definition-file)
+## 1. Creation of a bots definition file
 
 The first step is to create the file that will have defined all the bots that will be launched in the BOTICA environment.
 
