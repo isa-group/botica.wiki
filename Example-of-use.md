@@ -10,9 +10,7 @@ To generate the bot definition file for this usage example easily, it is possibl
 mvn exec:java@generate-template -Dexec.args="bots-definition RESTest"
 ```
 
-This command generates a bot definition file adapted to the [RESTest](https://github.com/isa-group/RESTest) context.
-
-[...]
+This command generates a bot definition file adapted to the [RESTest](https://github.com/isa-group/RESTest) context. You can see a complete description of this file in our [Wiki](https://github.com/migromarj/BOTICA/wiki/Bot-definition-file#example-of-use).
 
 ## 2. Creation of [Launcher classes](https://github.com/migromarj/BOTICA/wiki/Launcher-classes) for each bot type
 
