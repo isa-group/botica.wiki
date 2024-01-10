@@ -31,8 +31,10 @@ mvn exec:java@generate-template -Dexec.args="properties RESTest"
 Once the configuration file has been created, it is possible to generate all the necessary files for the BOTICA configuration with the following command:
 
 ```
-mvn exec:java@configuration-setup
+mvn exec:java@configuration-setup -Dexec.args="path/to/configuration-setup.properties/file"
 ```
+
+For more information about the class associated with the generation of configuration files, please refer to its information in the [Wiki](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class).
 
 ### 4.1. Bot configuration files
 
@@ -470,4 +472,18 @@ The purpose of this Bash script is to launch the entire BOTICA environment for o
 
 ## 5. Launch BOTICA environment
 
+Once all the necessary configuration files have been generated, it is possible to launch the BOTICA environment with the following command:
+
+```
+mvn exec:exec@launch-botica
+```
+
 ## 6. Launch Collector bot
+
+If with the BOTICA environment running you want to launch the Collector bot, in charge of copying files generated in the container by the bots to a local directory, just execute the following command:
+
+```
+mvn exec:java@launch-collector -Dexec.args="path/to/collector.properties/file"
+```
+
+For more information about the class associated with the Collector bot launch, please refer to its information in the [Wiki](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class).
