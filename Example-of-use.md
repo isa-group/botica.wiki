@@ -248,7 +248,9 @@ The configuration file shown describes the configuration of the messaging enviro
     * User _admin_ has full permissions (configure, write, read).
     * The _consumer_ user only has read permissions.
     * The _sender_ user only has write permissions.
-
+* The **exchanges** configuration introduces a specific exchange named as the value of the _rabbitmq.exchange property_, located on the virtual host "/", with properties such as type, durability, self-deletion, etc.
+* Several **queues** are defined according to the number of bot types defined, and an additional one, specific to the bot in charge of collecting data. Each queue has properties such as its name, durability, self-deletion and additional arguments, such as the message lifetime.
+* The **bindings** establish the connections between the exchange and the respective queues, specifying for each one the destination queue, the type of binding and the routing key.
 
 ## 5. Launch BOTICA environment
 
