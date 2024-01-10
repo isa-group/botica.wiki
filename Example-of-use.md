@@ -438,6 +438,36 @@ The purpose of this Bash script is to clean and initialize the necessary volume 
 * **Copy files to the container**: Several files and directories are copied to the _dummy_ container, specifically to the directory in which the volume is mounted, thus making these files accessible to all bots.
 * **Remove the _dummy_ container**: Deletes the _dummy_ container after it has been used to copy the necessary files.
 
+### 4.8. Main BOTICA script
+
+In the path defined in the `main.launch.script` property, a file will have been created, with a content similar to the one shown below:
+
+```sh
+#!/bin/bash
+
+echo "Building the image at docker/Dockerfile..."
+docker build -t dummy docker
+
+echo "Building the image at ./Dockerfile..."
+docker build -t bot-ica .
+
+echo "Starting the data volume..."
+chmod +x docker/init-volume.sh
+docker/init-volume.sh
+
+echo "Running docker-compose..."
+docker-compose -f docker-compose.yml up -d
+
+echo "Script completed successfully."
+```
+
+The purpose of this Bash script is to launch the entire BOTICA environment for operation as defined. This file performs 4 key actions:
+
+* Construct the image that will be used for the creation of the _dummy_ container.
+* Build the image that will be used for the launching of the different BOTICA bots.
+* The Docker volume required for the correct execution of BOTICA is initialized.
+* Use the docker-compose file referenced above to launch the different services.
+
 ## 5. Launch BOTICA environment
 
 ## 6. Launch Collector bot
