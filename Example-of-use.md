@@ -76,6 +76,35 @@ The example shown contains a number of properties that refer to the bot's own co
 
 * **autonomy.order**: Indicates the order with which the bot will perform its defined actions.
 
+### 4.2. Rabbit server configuration
+
+In the path defined in the **rabbitmq.connection.path** property, a file will have been created, with a content similar to the one shown below:
+
+```json
+{
+    "username": "admin",
+    "password": "testing1",
+    "virtualHost": "/",
+    "host": "rabbitmq",
+    "port": 5672,
+    "exchange": "restest_exchange"
+}
+```
+
+The example shown contains configuration information for a connection to the RabbitMQ broker:
+
+* **username**: Indicates the username used for authentication on the RabbitMQ server.
+
+* **password**: Indicates the password associated with the username for authentication.
+
+* **virtualHost**: Indicates the virtual host to connect to.
+
+* **host**: Indicates the address of the RabbitMQ server to connect to.
+
+* **port**: Indicates the port number used for the connection to the RabbitMQ server.
+
+* **exchange**: Indicates the name of the exchange to be used for communication with RabbitMQ.
+
 ## 5. Launch BOTICA environment
 
 ## 6. Launch Collector bot
