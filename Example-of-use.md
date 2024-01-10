@@ -55,28 +55,18 @@ autonomy.order=executeTestCases
 The example shown contains a number of properties that refer to the bot's own configuration:
 
 * **bot.isPersistent**: Indicates if the bot is persistent.
-
 * **dockerImage**: Indicates the Docker image used for the bot.
-
 * **rabbitOptions.bindings**: Indicates the RabbitMQ bindings from which the bot will be able to receive messages.
-
 * **bot.botId**: Indicates the unique identifier of the bot.
-
 * **autonomy.type**: Indicates the type of autonomy of the bot.
-
 * **botType**: Indicates the name of the bot type.
-
 * **rabbitOptions.queueByBot**: Indicates if a specific queue should be used for each bot.
-
 * **rabbitOptions.mainQueue**: Indicates the name of the main queue of RabbitMQ.
-
 * **orderToPublish**: Indicates the order to include in the message sent to the RabbitMQ broker.
-
 * **keyToPublish**: Indicates the key to use to publish your messages.
-
 * **autonomy.order**: Indicates the order with which the bot will perform its defined actions.
 
-### 4.2. Rabbit server configuration
+### 4.2. Rabbit connection configuration
 
 In the path defined in the **rabbitmq.connection.path** property, a file will have been created, with a content similar to the one shown below:
 
@@ -94,16 +84,158 @@ In the path defined in the **rabbitmq.connection.path** property, a file will ha
 The example shown contains configuration information for a connection to the RabbitMQ broker:
 
 * **username**: Indicates the username used for authentication on the RabbitMQ server.
-
 * **password**: Indicates the password associated with the username for authentication.
-
 * **virtualHost**: Indicates the virtual host to connect to.
-
 * **host**: Indicates the address of the RabbitMQ server to connect to.
-
 * **port**: Indicates the port number used for the connection to the RabbitMQ server.
-
 * **exchange**: Indicates the name of the exchange to be used for communication with RabbitMQ.
+
+### 4.3. Rabbit server configuration
+
+In the path defined in the **rabbitmq.configuration.path** property, a file will have been created, with a content similar to the one shown below:
+
+```json
+{
+    "users": [
+        {
+	    "name": "admin",
+	    "password": "testing1",
+	    "tags": "administrator"
+	},
+	{
+	    "name": "consumer",
+	    "password": "testing1",
+	    "tags": ""
+	},
+	{
+            "name": "sender",
+	    "password": "testing1",
+	    "tags": ""
+	}
+    ],
+    "vhosts": [
+	{
+	    "name": "/"
+	}
+    ],
+    "permissions": [
+	{
+	    "user": "admin",
+	    "vhost": "/",
+	    "configure": ".*",
+	    "write": ".*",
+	    "read": ".*"
+	},
+	{
+	    "user": "consumer",
+	    "vhost": "/",
+	    "configure": "",
+	    "write": "",
+	    "read": ".*"
+	},
+	{
+	    "user": "sender",
+	    "vhost": "/",
+	    "configure": "",
+	    "write": ".*",
+	    "read": ""
+	}
+    ],
+    "exchanges": [
+	{
+	    "name": "restest_exchange",
+	    "vhost": "/",
+	    "type": "topic",
+	    "durable": true,
+	    "auto_delete": false,
+	    "internal": false,
+	    "arguments": {}
+	}
+    ],
+    "queues": [
+
+	{
+	    "name": "testCaseGenerator",
+	    "vhost": "/",
+	    "durable": true,
+	    "auto_delete": false,
+	    "arguments": {
+	        "x-message-ttl": 3600000
+	    }
+	},
+
+	{
+	    "name": "testCaseExecutor",
+	    "vhost": "/",
+	    "durable": true,
+	    "auto_delete": false,
+	    "arguments": {
+	        "x-message-ttl": 3600000
+	    }
+	},
+
+	{
+	    "name": "testReporter",
+	    "vhost": "/",
+	    "durable": true,
+	    "auto_delete": false,
+            "arguments": {
+		"x-message-ttl": 3600000
+	    }
+	},
+
+	{
+	    "name": "collector",
+	    "vhost": "/",
+	    "durable": true,
+	    "auto_delete": false,
+	    "arguments": {
+	        "x-message-ttl": 3600000
+	    }
+	}
+
+    ],
+    "bindings": [
+
+	{
+            "source": "restest_exchange",
+	    "vhost": "/",
+	    "destination": "testCaseGenerator",
+	    "destination_type": "queue",
+	    "routing_key": "testOraclesGenerated",
+	    "arguments": {}
+	},
+
+	{
+	    "source": "restest_exchange",
+	    "vhost": "/",
+	    "destination": "testCaseExecutor",
+	    "destination_type": "queue",
+	    "routing_key": "testCasesGenerated",
+	    "arguments": {}
+	},
+
+	{
+	    "source": "restest_exchange",
+	    "vhost": "/",
+	    "destination": "testReporter",
+	    "destination_type": "queue",
+	    "routing_key": "testCasesExecuted",
+	    "arguments": {}
+	},
+
+        {
+	    "source": "restest_exchange",
+	    "vhost": "/",
+	    "destination": "collector",
+	    "destination_type": "queue",
+	    "routing_key": "requestToCollector",
+	    "arguments": {}
+        }
+
+    ]
+}
+```
 
 ## 5. Launch BOTICA environment
 
