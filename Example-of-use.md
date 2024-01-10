@@ -237,6 +237,19 @@ In the path defined in the **rabbitmq.configuration.path** property, a file will
 }
 ```
 
+The configuration file shown describes the configuration of the messaging environment:
+
+* There are three defined **user profiles**:
+    * **admin**: An administrator user with full privileges.
+    * **consumer**: A user with permissions to read messages.
+    * **sender**: A user with permissions to send messages.
+* By default, only one **virtual host** with the name "/" is defined as a virtual host.
+* The **permissions** section details the authorizations for users on the virtual host "/", specifying that:
+    * User _admin_ has full permissions (configure, write, read).
+    * The _consumer_ user only has read permissions.
+    * The _sender_ user only has write permissions.
+
+
 ## 5. Launch BOTICA environment
 
 ## 6. Launch Collector bot
