@@ -36,7 +36,7 @@ mvn exec:java@configuration-setup
 
 ### 4.1. Bot configuration files
 
-In the path defined in the **bots.properties.path** property, as many files will have been created as bots we have defined. Each of these files is named in the form _\<id of the bot\>.properties_, and with a content similar to the one shown below:
+In the path defined in the `bots.properties.path` property, as many files will have been created as bots we have defined. Each of these files is named in the form _\<id of the bot\>.properties_, and with a content similar to the one shown below:
 
 ```properties
 bot.isPersistent=true
@@ -92,7 +92,7 @@ The example shown contains configuration information for a connection to the Rab
 
 ### 4.3. Rabbit server configuration
 
-In the path defined in the **rabbitmq.configuration.path** property, a file will have been created, with a content similar to the one shown below:
+In the path defined in the `rabbitmq.configuration.path` property, a file will have been created, with a content similar to the one shown below:
 
 ```json
 {
@@ -254,7 +254,7 @@ The configuration file shown describes the configuration of the messaging enviro
 
 ### 4.4. Docker compose
 
-In the path defined in the **docker.compose.path** property, a file will have been created, with a content similar to the one shown below:
+In the path defined in the `docker.compose.path` property, a file will have been created, with a content similar to the one shown below:
 
 ```yml
 version: '3'
@@ -362,6 +362,24 @@ This configuration file describes a set of Docker elements that are necessary fo
 * **Networks**: A network called _rabbitmq-network_ is defined with the bridge controller. All services, including RabbitMQ and bots, are connected to this network to enable communication between them.
 
 * **Secrets**: A secret called _rabbit_config_ is defined that uses a JSON definitions file located in the local directory "./rabbitmq/definitions.json" for additional RabbitMQ configuration.
+
+### 4.5. Dummy Dockerfile
+
+In the path defined in the `dummy.dockerfile.path` property, a file will have been created, with a content similar to the one shown below:
+
+```Dockerfile
+FROM alpine:3.18.4
+
+WORKDIR /app
+
+RUN mkdir -p rabbitmq
+RUN mkdir -p src/main
+RUN mkdir -p src/main/resources
+
+RUN chmod -R 755 /app
+```
+
+This file is generated to support the initialization of directories in the volume that will be used by the bots for their correct execution. This creation of directories is carried out through the use of `RUN mkdir`.
 
 ## 5. Launch BOTICA environment
 
