@@ -252,6 +252,117 @@ The configuration file shown describes the configuration of the messaging enviro
 * Several **queues** are defined according to the number of bot types defined, and an additional one, specific to the bot in charge of collecting data. Each queue has properties such as its name, durability, self-deletion and additional arguments, such as the message lifetime.
 * The **bindings** establish the connections between the exchange and the respective queues, specifying for each one the destination queue, the type of binding and the routing key.
 
+### 4.4. Docker compose
+
+In the path defined in the **docker.compose.path** property, a file will have been created, with a content similar to the one shown below:
+
+```yml
+version: '3'
+
+services:
+  rabbitmq:
+    image: "rabbitmq:3.12-management"
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS=-rabbitmq_management load_definitions "/run/secrets/rabbit_config"
+    secrets:
+      - rabbit_config
+    networks:
+      - rabbitmq-network
+  gen_4:
+    depends_on:
+      - rabbitmq
+    restart: unless-stopped
+    image: bot-ica
+    environment:
+      - BOT_PROPERTY_FILE_PATH=/app/volume/src/main/resources/ConfigurationFiles/gen_4.properties
+    networks:
+      - rabbitmq-network
+    volumes:
+      - botica-volume:/app/volume
+  gen_5:
+    depends_on:
+      - rabbitmq
+    restart: unless-stopped
+    image: bot-ica
+    environment:
+      - BOT_PROPERTY_FILE_PATH=/app/volume/src/main/resources/ConfigurationFiles/gen_5.properties
+    networks:
+      - rabbitmq-network
+    volumes:
+      - botica-volume:/app/volume
+  ex_1:
+    depends_on:
+      - rabbitmq
+    restart: unless-stopped
+    image: bot-ica
+    environment:
+      - BOT_PROPERTY_FILE_PATH=/app/volume/src/main/resources/ConfigurationFiles/ex_1.properties
+    networks:
+      - rabbitmq-network
+    volumes:
+      - botica-volume:/app/volume
+  ex_2:
+    depends_on:
+      - rabbitmq
+    restart: unless-stopped
+    image: bot-ica
+    environment:
+      - BOT_PROPERTY_FILE_PATH=/app/volume/src/main/resources/ConfigurationFiles/ex_2.properties
+    networks:
+      - rabbitmq-network
+    volumes:
+      - botica-volume:/app/volume
+  re_1:
+    depends_on:
+      - rabbitmq
+    restart: unless-stopped
+    image: bot-ica
+    environment:
+      - BOT_PROPERTY_FILE_PATH=/app/volume/src/main/resources/ConfigurationFiles/re_1.properties
+    networks:
+      - rabbitmq-network
+    volumes:
+      - botica-volume:/app/volume
+  re_2:
+    depends_on:
+      - rabbitmq
+    restart: unless-stopped
+    image: bot-ica
+    environment:
+      - BOT_PROPERTY_FILE_PATH=/app/volume/src/main/resources/ConfigurationFiles/re_2.properties
+    networks:
+      - rabbitmq-network
+    volumes:
+      - botica-volume:/app/volume
+
+volumes:
+  botica-volume:
+
+networks:
+  rabbitmq-network:
+    driver: bridge
+
+secrets:
+  rabbit_config:
+    file: ./rabbitmq/definitions.json
+
+```
+
+This configuration file describes a set of Docker elements that are necessary for running the BOTICA environment:
+
+* **Services**:
+    * **rabbitmq**: Defines a RabbitMQ service with the image "rabbitmq:3.12-management". It exposes ports 5672 and 15672 for communication and web management interface, respectively. Use the server configuration file referenced above for additional configuration.
+    * Each of the other instances of these services represents a **bot**. Each bot depends on the RabbitMQ service, and has its own specific configuration, stored through its corresponding properties file.
+
+* **Volumes**: A volume is created to persist the data required for the application. Each bot uses this volume to access configuration files.
+
+* **Networks**: A network called _rabbitmq-network_ is defined with the bridge controller. All services, including RabbitMQ and bots, are connected to this network to enable communication between them.
+
+* **Secrets**: A secret called _rabbit_config_ is defined that uses a JSON definitions file located in the local directory "./rabbitmq/definitions.json" for additional RabbitMQ configuration.
+
 ## 5. Launch BOTICA environment
 
 ## 6. Launch Collector bot
