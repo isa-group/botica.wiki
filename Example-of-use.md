@@ -397,6 +397,47 @@ CMD ["java","-jar","/app/restestica.jar"]
 
 This Dockerfile is designed to build an image that will be used to launch the different bots in individual Docker containers, making use of the jar file generated after carrying out the compilation of the project.
 
+### 4.7. Init volume script
+
+In the path defined in the `init.volume.script.path` property, a file will have been created, with a content similar to the one shown below:
+
+```sh
+#!/bin/bash
+
+if docker ps -a | grep -q dummy; then
+    echo "Removing existing container..."
+    docker rm dummy
+fi
+
+if docker volume ls | grep -q botica-restest_botica-volume; then
+    echo "Removing existing volume..."
+    docker volume rm botica-restest_botica-volume
+fi
+
+docker container create --name dummy -v botica-restest_botica-volume:/app dummy
+docker volume create --name botica-restest_botica-volume
+
+docker cp ./pom.xml dummy:/app/pom.xml
+docker cp ./rabbitmq/server-config.json dummy:/app/rabbitmq/server-config.json
+docker cp ./src/main/resources/ConfigurationFiles dummy:/app/src/main/resources/ConfigurationFiles
+
+docker cp ./src/main/resources/fuzzing-dictionary.json dummy:/app/src/main/resources
+docker cp ./src/main/resources/allure-categories.json dummy:/app/src/main/resources
+docker cp ./src/main/resources/Examples dummy:/app/src/main/resources
+docker cp ./src/main/resources/config.properties dummy:/app/src/main/resources
+docker cp ./target dummy:/app
+docker cp ./allure dummy:/app
+
+docker rm dummy
+```
+
+The purpose of this Bash script is to clean and initialize the necessary volume to be used by the containers. This file performs 4 key actions:
+
+* **Remove existing container and volume**: It is verified if in our docker environment there is already a _dummy_ container and a volume for the use of BOTICA, in case they exist, they are eliminated.
+* **Create container and volume**: A _dummy_ container is created in our docker environment, with a directory mounted on a volume for the use of BOTICA.
+* **Copy files to the container**: Several files and directories are copied to the _dummy_ container, specifically to the directory in which the volume is mounted, thus making these files accessible to all bots.
+* **Remove the _dummy_ container**: Deletes the _dummy_ container after it has been used to copy the necessary files.
+
 ## 5. Launch BOTICA environment
 
 ## 6. Launch Collector bot
