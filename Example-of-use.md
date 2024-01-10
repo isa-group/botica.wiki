@@ -381,6 +381,22 @@ RUN chmod -R 755 /app
 
 This file is generated to support the initialization of directories in the volume that will be used by the bots for their correct execution. This creation of directories is carried out through the use of `RUN mkdir`.
 
+### 4.6. BOTICA Dockerfile
+
+In the path defined in the `botica.dockerfile.path` property, a file will have been created, with a content similar to the one shown below:
+
+```Dockerfile
+FROM openjdk:11
+
+WORKDIR /app/volume
+
+COPY target/restestica.jar /app/restestica.jar
+
+CMD ["java","-jar","/app/restestica.jar"]
+```
+
+This Dockerfile is designed to build an image that will be used to launch the different bots in individual Docker containers, making use of the jar file generated after carrying out the compilation of the project.
+
 ## 5. Launch BOTICA environment
 
 ## 6. Launch Collector bot
