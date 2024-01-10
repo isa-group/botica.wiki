@@ -18,16 +18,64 @@ This command generates a bot definition file adapted to the [RESTest](https://gi
 
 
 
-## 3. Creation of configuration files
+## 3. Creation of properties files
 
-### 3.1. Creation of configuration properties
+To generate the properties files for this usage example easily, it is possible to execute the following command line instruction:
 
-### 3.2. Generation of configuration files
+```
+mvn exec:java@generate-template -Dexec.args="properties RESTest"
+```
 
-## 4. Launch BOTICA environment
+## 4. Generation of configuration files
 
-## 5. Collect generated files
+Once the configuration file has been created, it is possible to generate all the necessary files for the BOTICA configuration with the following command:
 
-### 5.1. Creation of collector properties
+```
+mvn exec:java@configuration-setup
+```
 
-### 5.2. Launch Collector bot
+### 4.1. Bot configuration files
+
+In the path defined in the **bots.properties.path** property, as many files will have been created as bots we have defined. Each of these files is named in the form _\<id of the bot\>.properties_, and with a content similar to the one shown below:
+
+```properties
+bot.isPersistent=true
+dockerImage=bot-ica
+rabbitOptions.bindings=testCasesGenerated
+bot.botId=ex_1
+autonomy.type=reactive
+botType=TestCaseExecutor
+rabbitOptions.queueByBot=false
+rabbitOptions.mainQueue=testCaseExecutor
+orderToPublish=generateTestReport
+keyToPublish=testCasesExecuted
+autonomy.order=executeTestCases
+```
+
+The example shown contains a number of properties that refer to the bot's own configuration:
+
+* **bot.isPersistent**: Indicates if the bot is persistent.
+
+* **dockerImage**: Indicates the Docker image used for the bot.
+
+* **rabbitOptions.bindings**: Indicates the RabbitMQ bindings from which the bot will be able to receive messages.
+
+* **bot.botId**: Indicates the unique identifier of the bot.
+
+* **autonomy.type**: Indicates the type of autonomy of the bot.
+
+* **botType**: Indicates the name of the bot type.
+
+* **rabbitOptions.queueByBot**: Indicates if a specific queue should be used for each bot.
+
+* **rabbitOptions.mainQueue**: Indicates the name of the main queue of RabbitMQ.
+
+* **orderToPublish**: Indicates the order to include in the message sent to the RabbitMQ broker.
+
+* **keyToPublish**: Indicates the key to use to publish your messages.
+
+* **autonomy.order**: Indicates the order with which the bot will perform its defined actions.
+
+## 5. Launch BOTICA environment
+
+## 6. Launch Collector bot
