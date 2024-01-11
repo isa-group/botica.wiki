@@ -10,7 +10,116 @@ To generate the bot definition file for this usage example easily, it is possibl
 mvn exec:java@generate-template -Dexec.args="bots-definition RESTest"
 ```
 
-This command generates a bot definition file adapted to the [RESTest](https://github.com/isa-group/RESTest) context. You can see a complete description of this file in our [Wiki](https://github.com/migromarj/BOTICA/wiki/Bot-definition-file#example-of-use).
+This command generates a bot definition file adapted to the [RESTest](https://github.com/isa-group/RESTest) context, with a similar content to the one shown below:
+
+```json
+[
+    {
+        "botType": "TestCaseGenerator",
+        "dockerImage": "bot-ica",
+        "autonomy": {
+            "type": "proactive",
+            "initialDelay": 60,
+            "period": 60
+        },
+        "keyToPublish": "testCasesGenerated",
+        "orderToPublish": "executeTestCases",
+        "rabbitOptions": {
+            "mainQueue": "testCaseGenerator",
+            "bindings": [
+                "testOraclesGenerated"
+            ],
+            "queueByBot": true
+        },
+        "requiredPaths": [
+            "./src/main/resources/Examples",
+            "./src/main/resources/config.properties",
+            "./src/main/resources/fuzzing-dictionary.json",
+            "./target"
+        ],
+        "bots": [
+            {
+                "botId": "gen_4",
+                "propertyFilePath": "src/main/resources/Examples/Ex4_CBTGeneration/user_config.properties",
+                "isPersistent": true,
+                "autonomy": {
+                    "initialDelay": 120,
+                    "period": 120
+                }
+            },
+            {
+                "botId": "gen_5",
+                "propertyFilePath": "src/main/resources/Examples/Ex5_CBTGeneration/user_config.properties",
+                "isPersistent": true
+            }
+        ]
+    },
+    {
+        "botType": "TestCaseExecutor",
+        "dockerImage": "bot-ica",
+        "autonomy": {
+            "type": "reactive",
+            "order": "executeTestCases"
+        },
+        "keyToPublish": "testCasesExecuted",
+        "orderToPublish": "generateTestReport",
+        "rabbitOptions": {
+            "mainQueue": "testCaseExecutor",
+            "bindings": [
+                "testCasesGenerated"
+            ],
+            "queueByBot": false
+        },
+        "requiredPaths": [
+            "./target"
+        ],
+        "bots": [
+            {
+                "botId": "ex_1",
+                "isPersistent": true
+            },
+            {
+                "botId": "ex_2",
+                "isPersistent": true
+            }
+        ]
+    },
+    {
+        "botType": "TestReporter",
+        "dockerImage": "bot-ica",
+        "autonomy": {
+            "type": "reactive",
+            "order": "generateTestReport"
+        },
+        "keyToPublish": "testReportGenerated",
+        "orderToPublish": "test",
+        "rabbitOptions": {
+            "mainQueue": "testReporter",
+            "bindings": [
+                "testCasesExecuted"
+            ],
+            "queueByBot": false
+        },
+        "requiredPaths": [
+            "./allure",
+            "./src/main/resources/allure-categories.json",
+            "./target"
+        ],
+        "bots": [
+            {
+                "botId": "re_1",
+                "isPersistent": true
+            },
+            {
+                "botId": "re_2",
+                "isPersistent": true
+            }
+        ]
+    }
+]
+```
+
+You can see a complete description of this file in our [Wiki](https://github.com/migromarj/BOTICA/wiki/Bot-definition-file#example-of-use).
 
 ## 2. Creation of [Launcher classes](https://github.com/migromarj/BOTICA/wiki/Launcher-classes) for each bot type
 
