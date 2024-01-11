@@ -21,8 +21,58 @@ This command generates a bot definition file adapted to the [RESTest](https://gi
 To generate the properties files for this usage example easily, it is possible to execute the following command line instruction:
 
 ```
-mvn exec:java@generate-template -Dexec.args="properties RESTest"
+mvn exec:java@generate-template -Dexec.args="properties RESTest path/to/store"
 ```
+
+Once you have executed the command you will see that two files have been generated in the indicated path, _configuration-setup.properties_ and _collector.properties_.
+
+### 3.1. _configuration-setup.properties_ file
+
+Contains the necessary properties for the generation of configuration files. The content of this file after executing the command should be similar to the following extract:
+
+```properties
+bots.definition.path=src/main/java/com/restestica/bots/bots-definition.json
+bots.properties.path=src/main/resources/ConfigurationFiles/
+
+rabbitmq.username=admin
+rabbitmq.password=testing1
+rabbitmq.host=rabbitmq
+rabbitmq.port=5672
+rabbitmq.exchange=restest_exchange
+
+rabbitmq.configuration.path=rabbitmq/definitions.json
+rabbitmq.connection.path=rabbitmq/server-config.json
+
+docker.compose.path=docker-compose.yml
+
+dummy.dockerfile.path=docker/Dockerfile
+botica.dockerfile.path=Dockerfile
+jar.file.name=restestica
+
+init.volume.script.path=docker/init-volume.sh
+botica.image.name=bot-ica
+main.launch.script=launch_botica.sh
+```
+
+For more information on each of these properties, please refer to its respective section in the [Wiki](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
+
+### 3.2. _collector.properties_ file
+
+Contains the necessary properties for launching the Collector bot. The content of this file after executing the command should be similar to the following extract:
+
+```properties
+paths.to.observe=/target/allure-results,/target/coverage-data,/target/test-data,/src/main/resources/Examples/Ex4_CBTGeneration/allure_report,/src/main/resources/Examples/Ex5_CBTGeneration/allure_report
+
+local-path.to.copy=tmp/collector
+container.name=collector
+image.name=dummy
+windows.docker.host=tcp://127.0.0.1:2375
+
+initial-delay.to.collect=10
+period.to.collect=60
+```
+
+For more information on each of these properties, please refer to its respective section in the [Wiki](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class#configurable-properties).
 
 ## 4. Generation of configuration files
 
