@@ -121,7 +121,21 @@ This command generates a bot definition file adapted to the [RESTest](https://gi
 
 You can see a complete description of this file in our [Wiki](https://github.com/migromarj/BOTICA/wiki/Bot-definition-file#example-of-use).
 
-## 2. Creation of [Launcher classes](https://github.com/migromarj/BOTICA/wiki/Launcher-classes) for each bot type
+## 2. Creation of Launcher classes for each bot type
+
+It is necessary to create a [Launcher class](https://github.com/migromarj/BOTICA/wiki/Launcher-classes) for each bot type defined in the configuration file. Each of these classes must be inside the package specified inside the _launchersPackage_ variable in the _LaunchBot_ class. In addition, each file containing the Launcher class of a bot type must be named as _\<botType\>Launcher.java_.
+
+In our case, for RESTest, a total of 3 classes must be created: TestCaseGeneratorLauncher.java, TestCaseExecutorLauncher.java, and TestReporterLauncher.java.
+
+### 2.1. _TestCaseGeneratorLauncher.java_ file
+
+
+
+### 2.2. _TestCaseExecutorLauncher.java_ file
+
+
+
+### 2.3. _TestReporterLauncher.java_ file
 
 
 
