@@ -5,7 +5,7 @@ Welcome to the BOTICA wiki!
 1. [Home](https://github.com/migromarj/BOTICA/wiki)
 2. [BOTICA Overview](https://github.com/migromarj/BOTICA/wiki/BOTICA-overview)
 3. User manual
-    1. [Bot definition file](https://github.com/migromarj/BOTICA/wiki/Bot-definition-file)
+    1. [Bots definition file](https://github.com/migromarj/BOTICA/wiki/Bots-definition-file)
     2. [LaunchBot class](https://github.com/migromarj/BOTICA/wiki/LaunchBot-class)
     3. [ConfigurationSetup class](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class)
     4. [LaunchCollector class](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class)
