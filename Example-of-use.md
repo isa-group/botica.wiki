@@ -932,11 +932,17 @@ The purpose of this Bash script is to launch the entire BOTICA environment for o
 
 ## 5. Launch BOTICA environment
 
-Once all the necessary configuration files have been generated, it is possible to launch the BOTICA environment with the following command:
+Once all the necessary configuration files have been generated, it is possible to launch the BOTICA environment:
 
-```
-mvn exec:exec@launch-botica
-```
+- In case you are using **Windows operating system**, you should run the following command from Git Bash:
+    ```
+    sh launch_botica.sh
+    ```
+
+- If, on the other hand, you are using a **Unix-based system**, run the following maven command at the root of the project:
+    ```
+    mvn exec:exec@launch-botica
+    ```
 
 ## 6. Launch Collector bot
 
