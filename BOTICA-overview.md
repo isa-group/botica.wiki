@@ -40,4 +40,4 @@ The interactions between the different objects involved in the BOTICA shutdown a
 
 The sequence diagram shown below describes the workflow of shutting down the system at the user's request, detailing the interactions between the various system components.
 
-![BOTICA shutdown sequence diagram](https://raw.githubusercontent.com/migromarj/BOTICA/ffd8d4fb81c76a9a2087f33c8be9d864141e7802/docs/Shutdown-BOTICA.svg)
+![BOTICA shutdown sequence diagram](https://raw.githubusercontent.com/migromarj/BOTICA/176f7c314c8a65ebe4d48aa36fb48fa1f37b8c9e/docs/Shutdown-BOTICA.svg)
