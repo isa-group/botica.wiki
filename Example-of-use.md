@@ -4,13 +4,13 @@ This page shows an example of the use of the BOTICA architecture, starting from 
 
 The first step is to create the file that will have defined all the bots that will be launched in the BOTICA environment.
 
-To generate the bot definition file for this usage example easily, it is possible to execute the following command line instruction:
+To generate the bots definition file for this usage example easily, it is possible to execute the following command line instruction:
 
 ```
 mvn exec:java@generate-template -Dexec.args="bots-definition RESTest"
 ```
 
-This command generates a bot definition file adapted to the [RESTest](https://github.com/isa-group/RESTest) context, with a similar content to the one shown below:
+This command generates a bots definition file adapted to the [RESTest](https://github.com/isa-group/RESTest) context, with a similar content to the one shown below:
 
 ```json
 [
