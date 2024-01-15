@@ -1,4 +1,4 @@
-This page describes the bot definition file, which provides a structured and configurable framework for specifying different types of bots, each designed to fulfill a specific use case within the system.
+This page describes the bots definition file, which provides a structured and configurable framework for specifying different types of bots, each designed to fulfill a specific use case within the system.
 
 ## Purpose of the definition file
 
@@ -191,7 +191,7 @@ Two specific bots, identified as "re_1" and "re_2", are defined under this type.
 
 ### Code
 
-The following shows how the content of the bot definition file should look like if you would like to use the three bots previously defined in BOTICA.
+The following shows how the content of the bots definition file should look like if you would like to use the three bots previously defined in BOTICA.
 
 ```json
 [
