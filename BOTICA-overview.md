@@ -18,7 +18,7 @@ The interactions between the different objects involved in the launching of BOTI
 
 The sequence diagram shown below describes the workflow from the compilation of the source code to the successful execution of the BOTICA environment.
 
-![BOTICA launch sequence diagram](https://raw.githubusercontent.com/migromarj/BOTICA/ffd8d4fb81c76a9a2087f33c8be9d864141e7802/docs/Launch-BOTICA.svg)
+![BOTICA launch sequence diagram](https://github.com/migromarj/BOTICA/blob/main/docs/Launch-BOTICA.svg)
 
 ## BOTICA shutdown
 
@@ -45,4 +45,4 @@ The interactions between the different objects involved in the BOTICA shutdown a
 
 The sequence diagram shown below describes the workflow of shutting down the system at the user's request, detailing the interactions between the various system components.
 
-![BOTICA shutdown sequence diagram](https://raw.githubusercontent.com/migromarj/BOTICA/176f7c314c8a65ebe4d48aa36fb48fa1f37b8c9e/docs/Shutdown-BOTICA.svg)
+![BOTICA shutdown sequence diagram](https://github.com/migromarj/BOTICA/blob/main/docs/Shutdown-BOTICA.svg)
