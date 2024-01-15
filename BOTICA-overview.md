@@ -32,9 +32,14 @@ The interactions between the different objects involved in the BOTICA shutdown a
 4. **Each defined bot** confirms receipt of the command by sending a "ready" shutdown message to the **RabbitMQ broker**.
 5. The **RabbitMQ broker** communicates to the shutdown bot that **all defined bots** are ready for shutdown.
 6. The **shutdown bot**, upon confirmation, communicates with the **Collector bot** to send an order to collect and shutdown the system.
-7. The **Collector bot** confirms receipt of the order by sending a "ready" message to the **shutdown bot**.
-8. The **shutdown bot** proceeds to carry out the system shutdown and disposal of the containers.
-9. Finally, the **shutdown bot** informs the **user** about the successful shutdown of the system.
+7. In the event that all bots respond during the specified timeout period:
+    1. The **shutdown bot** proceeds to carry out the system shutdown and disposal of the containers.
+    2. The **shutdown bot** informs the **user** about the successful shutdown of the system.
+8. In the event that not all bots respond during the specified timeout period:
+    1. The **shutdown bot** sends a report to the **user** with all the bots that have not responded.
+    2. The **user** must confirm that the **shutdown bot** continues with the system shutdown.
+    3. The **shutdown bot** proceeds to carry out the system shutdown and disposal of the containers.
+    4. The **shutdown bot** informs the **user** about the successful shutdown of the system.
 
 ### Sequence diagram
 
