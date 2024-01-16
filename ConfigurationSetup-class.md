@@ -67,6 +67,12 @@ _ConfigurationSetup_ acts as an initialization script that calls several static 
     * **Action**: Creates a JSON configuration file for RabbitMQ with the appropriate settings.
     * **Result**: A RabbitMQ configuration file is generated at the specified location.
 
+* <ins>createRabbitMQPortsConfigurationFile method</ins>: 
+
+    * **Input**: _rabbitmq.ports.configuration.path_, _rabbitmq.amqp.port_, _rabbitmq.ui.port_ are parameters that specify the path where the port configuration file will be generated, the port selected by the user to make use of the AMQP protocol and the port to access the broker UI, respectively.
+    * **Action**: Creates a .conf configuration file for the RabbitMQ ports to be used.
+    * **Result**: A RabbitMQ ports configuration file is generated at the specified location.
+
 * <ins>createRabbitMQConnectionFile method</ins>: 
 
     * **Input**: _rabbitmq.connection.path_, specifies the path where to generate the RabbitMQ connection file, and the parameters _rabbitmq.username_, _rabbitmq.password_, _rabbitmq.host_, _rabbitmq.amqp.port_, and _rabbitmq.exchange_ refer to information for the connection to the messaging broker.
@@ -75,8 +81,9 @@ _ConfigurationSetup_ acts as an initialization script that calls several static 
 
 * <ins>createDockerCompose method</ins>: 
 
-    * **Input**: _docker.compose.path_ is the path where the docker-compose file will be generated.
-    * **Action**: Creates a docker-compose file that defines services for RabbitMQ and for each bot, as well as network and volume configurations.
+    * **Input**: _docker.compose.path_ is the path where the docker-compose file will be generated. _rabbitmq.ports.configuration.path_, _rabbitmq.connection.path_, _rabbitmq.amqp.port_, _rabbitmq.ui.port_ are parameters that specify the path where the port configuration file will be generated, the path where the broker configuration file will be generated, the port selected by the user to make use of the AMQP protocol and the port to access the broker UI, respectively.
+    
+* **Action**: Creates a docker-compose file that defines services for RabbitMQ and for each bot, as well as network and volume configurations.
     * **Result**: A docker-compose file is generated at the specified location.
 
 * <ins>createDummyDockerfile method</ins>: 
