@@ -46,13 +46,61 @@ Clone or download the project you just created and open it in your favorite deve
 
 ##### 2.4.1. Modification of _configuration-setup.properties_
 
+The file located in the path `src/main/resources/BOTICAConfig/configuration-setup.properties` must be modified so that it has the following content:
+
+```java
+bots.definition.path=src/main/java/com/fishbowl/bots/bots-definition.json
+bots.properties.path=src/main/resources/ConfigurationFiles/
+
+rabbitmq.username=admin
+rabbitmq.password=testing1
+rabbitmq.host=rabbitmq
+rabbitmq.amqp.port=5671
+rabbitmq.ui.port=15671
+rabbitmq.exchange=fishbowl_exchange
+
+rabbitmq.configuration.path=rabbitmq/definitions.json
+rabbitmq.ports.configuration.path=rabbitmq/rabbitmq.conf
+rabbitmq.connection.path=rabbitmq/server-config.json
+
+docker.compose.path=docker-compose.yml
+
+dummy.dockerfile.path=docker/Dockerfile
+botica.dockerfile.path=Dockerfile
+jar.file.name=fishbowl
+
+init.volume.script.path=docker/init-volume.sh
+botica.image.name=fishbowl
+main.launch.script=launch_botica.sh
+```
+
 For more information about the _configuration-setup.properties_ file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
 
 ##### 2.4.2. Modification of _collector.properties_
 
+The file located in the path `src/main/resources/BOTICAConfig/collector.properties` must be modified so that it has the following content:
+
+```
+paths.to.observe=/src/main/resources/fishbowl
+
+local-path.to.copy=tmp/collector
+container.name=collector
+image.name=dummy
+windows.docker.host=tcp://127.0.0.1:2375
+
+initial-delay.to.collect=10
+period.to.collect=10
+```
+
 For more information about the _collector.properties_ file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class#configurable-properties).
 
 #### 2.5. Removal of _ExampleLauncher.java_ class
+
+It will be necessary to remove the _ExampleLauncher.java_ class, which is located in the path `src/main/java/com/fishbowl/launchers`, since it will not be used as a starting point for any of the following steps.
+
+#### 2.6. Creation of the `src/main/resources/fishbowl` path
+
+It will be necessary to create the path `src/main/resources/fishbowl`, since it will be the destination of the text files that will be generated from the different movements of the fish inside the fish tank.
 
 ## 3. Creation of our bots properties file
 
@@ -374,3 +422,4 @@ To use the default file located in `src/main/resources/BOTICAConfig/collector.pr
 ```
 mvn exec:java@launch-collector
 ```
+
