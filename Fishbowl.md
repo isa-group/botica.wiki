@@ -36,6 +36,8 @@ For more information about the _configuration-setup.properties_ file, you can ac
 
 For more information about the _collector.properties_ file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class#configurable-properties).
 
+#### 2.5. Removal of _ExampleLauncher.java_ class
+
 ## 3. Creation of our bots properties file
 
 The file located in the path `src/main/java/com/fishbowl/bots/bots-definition.json` must be modified so that it has the following content:
@@ -118,6 +120,8 @@ With this content we are indicating that our project will have two types of poss
 For more information about the bot definition file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Bots-definition-file).
 
 ## 4. Creation of our required _Launcher_ classes
+
+For the correct execution of the project it is necessary to create as many _Launcher_ classes as types of bots we have defined. It is important that the name of each of these classes follows the format \<name of the bot type\>Launcher.java.
 
 #### 4.1. Creation of _FishLauncher_ class
 
