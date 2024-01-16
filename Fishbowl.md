@@ -227,6 +227,10 @@ public class FishLauncher extends AbstractLauncher {
 }
 ```
 
+The `_botAction()_` method defines the fish action logic. The current coordinates of the fish are obtained from the bot properties and a random number is generated that will determine the type of movement. Depending on the movement, the fish's coordinates are updated within the fish tank boundaries.
+
+The `_createMessage()_` method creates a JSON object representing the message to be published. This message includes the command, the fish silhouette and its current X and Y coordinates.
+
 #### 4.2. Creation of _FishManagerLauncher_ class
 
 The content of this class should be as shown below:
@@ -284,7 +288,9 @@ public class FishManagerLauncher extends AbstractLauncher {
 }
 ```
 
-As can be seen in the code extract above, it is necessary to create an auxiliary class called _Fishbowl.java_ in the path `src/main/java/com/fishbowl/utils`, with the following content:
+In the `botAction()` method, the information received in the message, which includes the fish silhouette and its X and Y coordinates, is processed. Then, the state of the fishbowl is updated through the _Fishbowl_ class, which manages the representation and manipulation of the fishbowl. If the position is available, the new fishbowl configuration is updated and saved in a text file. In addition, the fishbowl version is updated and the change is recorded in the bot properties.
+
+As can be seen, it is necessary to create an auxiliary class called _Fishbowl.java_ in the path `src/main/java/com/fishbowl/utils`, with the following content:
 
 ```java
 package com.fishbowl.utils;
@@ -316,6 +322,8 @@ public class Fishbowl {
     }
 }
 ```
+
+The Fishbowl class is a utility that represents the state of the fishbowl. When initialized with the initial state of the fishbowl, it provides methods to obtain the silhouette of a fish at a specific position, update the position of a fish, and obtain the complete representation of the fishbowl. The information is stored and manipulated in the form of text strings, facilitating the visualization and modification of the fish tank.
 
 For more information about the bot _Launcher_ classes, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Launcher-classes).
 
