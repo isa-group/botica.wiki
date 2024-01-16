@@ -4,11 +4,27 @@ Here you will find a detailed step-by-step guide, with all the necessary resourc
 
 #### 1.1. Install BOTICA as a local dependency
 
+Clone or download BOTICA from the [repository](https://github.com/migromarj/BOTICA).
+
+Compile the project by opening a terminal at the root of the project and running the following Maven command to compile and package BOTICA:
+
+```
+mvn clean install
+```
+
+Install BOTICA in your local Maven repository by running the following maven command in the 'target' folder of the project:
+
+```
+mvn install:install-file -Dfile=botica.jar -DgroupId=com.botica -DartifactId=botica -Dversion=0.1.0 -Dpackaging=jar
+```
+
 #### 1.2. Create the project using BOTICA template
+
+Create a new repository on GitHub for this tutorial using the [BOTICA template for Java](https://github.com/migromarj/BOTICA-java-template) as a basis.
 
 #### 1.3. Download or clone the project from the created repository
 
-
+Clone or download the project you just created and open it in your favorite development environment.
 
 ## 2. Adaptation of the file structure
 
