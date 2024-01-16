@@ -9,9 +9,11 @@ The class allows to indicate the path where a configuration file containing the 
 * **RabbitMQ username** (_rabbitmq.username_): Specifies the user name used for the connection to RabbitMQ.
 * **RabbitMQ password** (_rabbitmq.password_): Specifies the password used for authentication to RabbitMQ.
 * **RabbitMQ host** (_rabbitmq.host_): Specifies the address of the RabbitMQ host to which the application will connect.
-* **RabbitMQ port** (_rabbitmq.port_): Specifies the RabbitMQ port to which the application will connect.
+* **RabbitMQ AMQP port** (_rabbitmq.amqp.port_): Specifies the RabbitMQ port to which the application will connect.
+* **RabbitMQ UI port** (_rabbitmq.ui.port_): Specifies the RabbitMQ port to which we can connect to access the user interface.
 * **RabbitMQ exchange** (_rabbitmq.exchange_): Specifies the name of the exchange used in RabbitMQ.
 * **Path for RabbitMQ configuration file** (_rabbitmq.configuration.path_): Specifies the path where the RabbitMQ broker configuration file will be stored.
+* **Path for RabbitMQ ports configuration file** (_rabbitmq.ports.configuration.path_): Specifies the path where the RabbitMQ broker ports configuration file will be stored.
 * **Path for RabbitMQ connection file** (_rabbitmq.connection.path_): Specifies the path where the RabbitMQ broker connection file will be stored. 
 * **Path for the docker-compose file** (_docker.compose.path_): The path where the docker-compose file used to launch the bots will be generated and stored.
 * **Path for a dummy Dockerfile** (_dummy.dockerfile.path_): Specifies the path where a dummy Dockerfile used to create the volume will be stored.
@@ -67,7 +69,7 @@ _ConfigurationSetup_ acts as an initialization script that calls several static 
 
 * <ins>createRabbitMQConnectionFile method</ins>: 
 
-    * **Input**: _rabbitmq.connection.path_, specifies the path where to generate the RabbitMQ connection file, and the parameters _rabbitmq.username_, _rabbitmq.password_, _rabbitmq.host_, _rabbitmq.port_, and _rabbitmq.exchange_ refer to information for the connection to the messaging broker.
+    * **Input**: _rabbitmq.connection.path_, specifies the path where to generate the RabbitMQ connection file, and the parameters _rabbitmq.username_, _rabbitmq.password_, _rabbitmq.host_, _rabbitmq.amqp.port_, and _rabbitmq.exchange_ refer to information for the connection to the messaging broker.
     * **Action**: Creates a RabbitMQ connection file with the provided information.
     * **Result**: A RabbitMQ connection file is generated at the specified location.
 
