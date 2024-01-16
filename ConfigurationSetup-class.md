@@ -2,7 +2,12 @@ This page explains the program defined in Java responsible for performing the in
 
 ## Configurable properties
 
-The class allows to indicate the path where a configuration file containing the necessary properties for a correct generation of the files required for the execution of BOTICA is located. Among the configurable properties are:
+The class allows to indicate the path where a configuration file containing the necessary properties for a correct generation of the files required for the execution of BOTICA is located. 
+
+> [!WARNING]  
+> Be careful with the port selection you define to make use of the AMQP protocol and to access the RabbitMQ user interface. In case you have RabbitMQ installed locally with the default configuration do not make use of port 5672 for the AMQP protocol and port 15672 for accessing the RabbitMQ UI as this may cause conflicts with the launch of BOTICA.
+
+Among the configurable properties are:
 
 * **Path to the bot definition file** (_bots.definition.path_): The path to the JSON file containing the bot definition must be provided.
 * **Path to store bot properties files** (_bots.properties.path_): Specifies the path where the bot properties files will be generated and stored.
@@ -34,7 +39,8 @@ bots.properties.path=src/main/resources/ConfigurationFiles/
 rabbitmq.username=admin
 rabbitmq.password=testing1
 rabbitmq.host=rabbitmq
-rabbitmq.port=5672
+rabbitmq.amqp.port=5671
+rabbitmq.ui.port=15671
 rabbitmq.exchange=restest_exchange
 
 rabbitmq.configuration.path=rabbitmq/definitions.json
