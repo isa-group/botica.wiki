@@ -449,7 +449,8 @@ bots.properties.path=src/main/resources/ConfigurationFiles/
 rabbitmq.username=admin
 rabbitmq.password=testing1
 rabbitmq.host=rabbitmq
-rabbitmq.port=5672
+rabbitmq.amqp.port=5671
+rabbitmq.ui.port=15671
 rabbitmq.exchange=restest_exchange
 
 rabbitmq.configuration.path=rabbitmq/definitions.json
@@ -538,7 +539,7 @@ In the path defined in the **rabbitmq.connection.path** property, a file will ha
     "password": "testing1",
     "virtualHost": "/",
     "host": "rabbitmq",
-    "port": 5672,
+    "port": 5671,
     "exchange": "restest_exchange"
 }
 ```
