@@ -2,11 +2,11 @@ Here you will find a detailed step-by-step guide, with all the necessary resourc
 
 ## 1. Initial preparation of the environment
 
-#### 1.1. Create the project using BOTICA template
+#### 1.1. Install BOTICA as a local dependency
 
+#### 1.2. Create the project using BOTICA template
 
-
-#### 1.2. Download or clone the project from the created repository
+#### 1.3. Download or clone the project from the created repository
 
 
 
@@ -121,11 +121,201 @@ For more information about the bot definition file, you can access its associate
 
 ## 4. Creation of our required _Launcher_ classes
 
-For the correct execution of the project it is necessary to create as many _Launcher_ classes as types of bots we have defined. It is important that the name of each of these classes follows the format \<name of the bot type\>Launcher.java.
+For the correct execution of the project it is necessary to create as many _Launcher_ classes as types of bots we have defined. It is important that the name of each of these classes follows the format \<name of the bot type\>Launcher.java, and that they extend from the BOTICA class called _AbstractLauncher_. We will create the different classes in the path `src/main/java/com/fishbowl/launchers/`.
 
 #### 4.1. Creation of _FishLauncher_ class
 
+The content of this class should be as shown below:
+
+```java
+package com.fishbowl.launchers;
+
+import java.util.Properties;
+import java.util.Random;
+
+import org.json.JSONObject;
+
+import com.botica.launchers.AbstractLauncher;
+
+public class FishLauncher extends AbstractLauncher {
+    
+    private Random random = new Random();
+
+    public FishLauncher(String keyToPublish, String orderToPublish, Properties botProperties) {
+        super(keyToPublish, orderToPublish, botProperties);
+    }
+
+    @Override
+    protected void botAction() {
+
+        Properties botProperties = getBotProperties();
+        Integer fishXPosition = Integer.parseInt(botProperties.getProperty("bot.xPosition"));
+        Integer fishYPosition = Integer.parseInt(botProperties.getProperty("bot.yPosition"));
+
+        logger.info("Fish position: ({},{})", fishXPosition, fishYPosition);
+
+        int movement = random.nextInt(8);
+        
+        switch (movement) {
+            case 0:
+                if (fishXPosition > 0 && fishYPosition > 0) {
+                    fishXPosition = fishXPosition - 1;
+                    fishYPosition = fishYPosition - 1;
+                }
+                break;
+            case 1:
+                if (fishYPosition > 0) {
+                    fishYPosition = fishYPosition - 1;
+                }
+                break;
+            case 2:
+                if (fishXPosition < 9 && fishYPosition > 0) {
+                    fishXPosition = fishXPosition + 1;
+                    fishYPosition = fishYPosition - 1;
+                }
+                break;
+            case 3:
+                if (fishXPosition > 0) {
+                    fishXPosition = fishXPosition - 1;
+                }
+                break;
+            case 4:
+                if (fishXPosition < 9) {
+                    fishXPosition = fishXPosition + 1;
+                }
+                break;
+            case 5:
+                if (fishXPosition > 0 && fishYPosition < 9) {
+                    fishXPosition = fishXPosition - 1;
+                    fishYPosition = fishYPosition + 1;
+                }
+                break;
+            case 6:
+                if (fishYPosition < 9) {
+                    fishYPosition = fishYPosition + 1;
+                }
+                break;
+            case 7:
+                if (fishXPosition < 9 && fishYPosition < 9) {
+                    fishXPosition = fishXPosition + 1;
+                    fishYPosition = fishYPosition + 1;
+                }
+                break;
+            default:
+                break;
+        }
+        botProperties.setProperty("bot.xPosition", fishXPosition.toString());
+        botProperties.setProperty("bot.yPosition", fishYPosition.toString());
+        setBotProperties(botProperties);
+    }
+
+    @Override
+    protected JSONObject createMessage() {
+
+        Properties botProperties = getBotProperties();
+        String fishSilouette = botProperties.getProperty("bot.fishSilouette");
+        Integer fishXPosition = Integer.parseInt(botProperties.getProperty("bot.xPosition"));
+        Integer fishYPosition = Integer.parseInt(botProperties.getProperty("bot.yPosition"));
+        
+        JSONObject message = new JSONObject();
+        message.put("order", this.orderToPublish);
+        message.put("fishSilouette", fishSilouette);
+        message.put("fishXPosition", fishXPosition);
+        message.put("fishYPosition", fishYPosition);
+        return message;
+    }
+}
+```
+
 #### 4.2. Creation of _FishManagerLauncher_ class
+
+The content of this class should be as shown below:
+
+```java
+package com.fishbowl.launchers;
+
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.Properties;
+
+import org.json.JSONObject;
+
+import com.botica.launchers.AbstractLauncher;
+import com.fishbowl.utils.Fishbowl;
+
+public class FishManagerLauncher extends AbstractLauncher {
+
+    private static final String FISH_X_POSITION = "fishXPosition";
+    private static final String FISH_Y_POSITION = "fishYPosition";
+    private static final String FISH_SILOUETTE = "fishSilouette";
+
+    public FishManagerLauncher(String keyToPublish, String orderToPublish, Properties botProperties) {
+        super(keyToPublish, orderToPublish, botProperties);
+    }
+
+    @Override
+    protected void botAction() {
+        String fishSilouette = messageData.getString(FISH_SILOUETTE);
+        Integer fishXPosition = messageData.getInt(FISH_X_POSITION);
+        Integer fishYPosition = messageData.getInt(FISH_Y_POSITION);
+
+        Integer fishbowlVersion = Integer.parseInt(botProperties.getProperty("bot.fishbowlVersion"));
+        String fishbowlChars = botProperties.getProperty("bot.fishbowlState");
+        Fishbowl fishbowl = new Fishbowl(fishbowlChars);
+
+        if (fishbowl.getFishSilouette(fishXPosition, fishYPosition).equals("-")) {
+            fishbowl.updateFishPosition(fishXPosition, fishYPosition, fishSilouette);
+            logger.info("{} fish position updated to ({},{})", fishSilouette, fishXPosition, fishYPosition);
+            try (FileOutputStream fos = new FileOutputStream("src/main/resources/fishbowl/v" + fishbowlVersion++ + ".txt")) {
+                fos.write(fishbowl.getFishbowl().getBytes());
+            } catch (IOException e) {
+                logger.error("Error writing the fishbowl in the file", e);
+            }
+            botProperties.setProperty("bot.fishbowlVersion", String.valueOf(fishbowlVersion++));
+            botProperties.setProperty("bot.fishbowlState", fishbowl.getFishbowl());
+        }
+    }
+
+    @Override
+    protected JSONObject createMessage() {
+        JSONObject message = new JSONObject();
+        return message;
+    }
+}
+```
+
+As can be seen in the code extract above, it is necessary to create an auxiliary class called _Fishbowl.java_ in the path `src/main/java/com/fishbowl/utils`, with the following content:
+
+```java
+package com.fishbowl.utils;
+
+public class Fishbowl {
+
+    private String fishbowlState;
+
+    public Fishbowl(String fishbowlState) {
+        this.fishbowlState = fishbowlState;
+    }
+
+    public String getFishSilouette(Integer x, Integer y){
+        String getYString = fishbowlState.split("\n")[y];
+        return getYString.substring(x, x+1);
+    }
+
+    public void updateFishPosition(Integer x, Integer y, String fishSilouette){
+        fishbowlState = fishbowlState.replace(fishSilouette, "-");
+        String[] fishbowlLines = fishbowlState.split("\n");
+        String getYString = fishbowlLines[y];
+        String newYString = getYString.substring(0, x) + fishSilouette + getYString.substring(x+1);
+        fishbowlLines[y] = newYString;
+        this.fishbowlState = String.join("\n", fishbowlLines);
+    }
+
+    public String getFishbowl(){
+        return fishbowlState;
+    }
+}
+```
 
 For more information about the bot _Launcher_ classes, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Launcher-classes).
 
