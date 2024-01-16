@@ -553,7 +553,7 @@ The example shown contains configuration information for a connection to the Rab
 * **port**: Indicates the port number used for the connection to the RabbitMQ server.
 * **exchange**: Indicates the name of the exchange to be used for communication with RabbitMQ.
 
-### 4.3. Rabbit server configuration
+### 4.3. RabbitMQ server configuration
 
 In the path defined in the `rabbitmq.configuration.path` property, a file will have been created, with a content similar to the one shown below:
 
@@ -715,7 +715,21 @@ The configuration file shown describes the configuration of the messaging enviro
 * Several **queues** are defined according to the number of bot types defined, and an additional one, specific to the bot in charge of collecting data. Each queue has properties such as its name, durability, self-deletion and additional arguments, such as the message lifetime.
 * The **bindings** establish the connections between the exchange and the respective queues, specifying for each one the destination queue, the type of binding and the routing key.
 
-### 4.4. Docker compose
+### 4.4. RabbitMQ ports configuration
+
+In the path defined in the `rabbitmq.ports.configuration.path` property, a file will have been created, with a content similar to the one shown below:
+
+```conf
+listeners.tcp.default = 5671
+management.tcp.port = 15671
+```
+
+The configuration file shown describes the port configuration of the messaging environment:
+
+* The default TCP port for connections to the RabbitMQ server is set to port number 5671.
+* The TCP port for the RabbitMQ server management interface is set to port number 15671.
+
+### 4.5. Docker compose
 
 In the path defined in the `docker.compose.path` property, a file will have been created, with a content similar to the one shown below:
 
@@ -826,7 +840,7 @@ This configuration file describes a set of Docker elements that are necessary fo
 
 * **Secrets**: A secret called _rabbit_config_ is defined that uses a JSON definitions file located in the local directory "./rabbitmq/definitions.json" for additional RabbitMQ configuration.
 
-### 4.5. Dummy Dockerfile
+### 4.6. Dummy Dockerfile
 
 In the path defined in the `dummy.dockerfile.path` property, a file will have been created, with a content similar to the one shown below:
 
@@ -844,7 +858,7 @@ RUN chmod -R 755 /app
 
 This file is generated to support the initialization of directories in the volume that will be used by the bots for their correct execution. This creation of directories is carried out through the use of `RUN mkdir`.
 
-### 4.6. BOTICA Dockerfile
+### 4.7. BOTICA Dockerfile
 
 In the path defined in the `botica.dockerfile.path` property, a file will have been created, with a content similar to the one shown below:
 
@@ -860,7 +874,7 @@ CMD ["java","-jar","/app/restestica.jar"]
 
 This Dockerfile is designed to build an image that will be used to launch the different bots in individual Docker containers, making use of the jar file generated after carrying out the compilation of the project.
 
-### 4.7. Init volume script
+### 4.8. Init volume script
 
 In the path defined in the `init.volume.script.path` property, a file will have been created, with a content similar to the one shown below:
 
@@ -901,7 +915,7 @@ The purpose of this Bash script is to clean and initialize the necessary volume 
 * **Copy files to the container**: Several files and directories are copied to the _dummy_ container, specifically to the directory in which the volume is mounted, thus making these files accessible to all bots.
 * **Remove the _dummy_ container**: Deletes the _dummy_ container after it has been used to copy the necessary files.
 
-### 4.8. Main BOTICA script
+### 4.9. Main BOTICA script
 
 In the path defined in the `main.launch.script` property, a file will have been created, with a content similar to the one shown below:
 
