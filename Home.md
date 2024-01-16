@@ -13,3 +13,5 @@ Welcome to the BOTICA wiki!
 4. Developer's guide
     1. [Launcher classes](https://github.com/migromarj/BOTICA/wiki/Launcher-classes)
     2. [Loader classes](https://github.com/migromarj/BOTICA/wiki/Loader-classes)
+5. Tutorials
+    1. [Fishbowl](https://github.com/migromarj/BOTICA/wiki/Fishbowl)
