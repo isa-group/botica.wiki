@@ -227,7 +227,7 @@ For more information about the _configuration-setup.properties_ file, you can ac
 
 ##### 2.4.2. Modification of _collector.properties_
 
-The file located in the path `collector.properties` must be modified so that it has the following content:
+The file `collector.properties` must be modified so that it has the following content:
 
 ```properties
 paths.to.observe=/src/main/resources/fishbowl
