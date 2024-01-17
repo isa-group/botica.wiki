@@ -271,7 +271,7 @@ Create a folder with the name _Ex5_CBTGeneration_ in the path `src/main/resource
 
 #### 3.4. _allure-categories.json_ file
 
-A file named _allure-categories.json_ must be created in the path `src/main/resources/Examples/`, with the following content:
+A file named _allure-categories.json_ must be created in the path `src/main/resources/`, with the following content:
 
 ```json
 [
@@ -341,7 +341,7 @@ A file named _allure-categories.json_ must be created in the path `src/main/reso
 
 #### 3.5. _config.properties_ file
 
-A file named _config.properties_ must be created in the path `src/main/resources/Examples/`, with the following content:
+A file named _config.properties_ must be created in the path `src/main/resources/`, with the following content:
 
 ```properties
 # =================================
@@ -500,7 +500,7 @@ response.body.size=5000000
 
 #### 3.6. _fuzzing-dictionary.json_ file
 
-A file named _fuzzing-dictionary.json_ must be created in the path `src/main/resources/Examples/`, with the following content:
+A file named _fuzzing-dictionary.json_ must be created in the path `src/main/resources/`, with the following content:
 
 ```json
 {
