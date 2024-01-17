@@ -32,6 +32,8 @@ Clone or download the project you just created and open it in your favorite deve
 
 The first step is to rename the base path of the project, modifying it from `src/main/java/com/template` to `src/main/java/com/fishbowl`.
 
+#### 2.2. Modification of the groupId, artifactId and routes defined in the _pom.xml_ file
+
 Since the base path of our project has been modified, it is necessary to make some modifications to the pom.xml file:
 * Modify the _groupId_ attribute of `com.template` to `com.fishbowl`
 * Change the _finalName_ attribute of the plugin that generates the jar artifact from `template` to `fishbowl`.
@@ -166,8 +168,6 @@ After making the above changes, the pom.xml file will look like this:
   </build>
 </project>
 ```
-
-#### 2.2. Modification of the groupId, artifactId and routes defined in the _pom.xml_ file
 
 #### 2.3. Modification of the defined _Main_ classes
 
