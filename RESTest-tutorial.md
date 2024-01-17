@@ -718,11 +718,11 @@ public class TestReporterLauncher extends AbstractLauncher {
 
         OpenAPISpecification spec = new OpenAPISpecification(OAISpecPath);
 
-		CoverageMeter coverageMeter = new CoverageMeter(new CoverageGatherer(spec));
+	CoverageMeter coverageMeter = new CoverageMeter(new CoverageGatherer(spec));
 
-		return new StatsReportManager(testDataDir, coverageDataDir, enableCSVStats, enableInputCoverage,
+	return new StatsReportManager(testDataDir, coverageDataDir, enableCSVStats, enableInputCoverage,
 					enableOutputCoverage, coverageMeter);
-	}
+    }
 
     private static AllureReportManager createAllureReportManager(String propertyFilePath) {
 		AllureReportManager arm = null;
@@ -739,8 +739,8 @@ public class TestReporterLauncher extends AbstractLauncher {
         arm.setEnvironmentProperties(propertyFilePath);
         arm.setHistoryTrend(true);
 		
-		return arm;
-	}
+	return arm;
+    }
 }
 ```
 
