@@ -30,6 +30,143 @@ Clone or download the project you just created and open it in your favorite deve
 
 #### 2.1. Modification of Java project path name
 
+The first step is to rename the base path of the project, modifying it from `src/main/java/com/template` to `src/main/java/com/fishbowl`.
+
+Since the base path of our project has been modified, it is necessary to make some modifications to the pom.xml file:
+* Modify the _groupId_ attribute of `com.template` to `com.fishbowl`
+* Change the _finalName_ attribute of the plugin that generates the jar artifact from `template` to `fishbowl`.
+* Change the _mainClass_ attribute of the different plugins in the project so that instead of starting with `com.template` it starts with `com.fishbowl`.
+
+After making the above changes, the pom.xml file will look like this:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.fishbowl</groupId>
+  <artifactId>template</artifactId>
+  <version>1.0-SNAPSHOT</version>
+
+  <properties>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.botica</groupId>
+      <artifactId>botica</artifactId>
+      <version>0.1.0</version>
+    </dependency>
+
+    <!-- https://mvnrepository.com/artifact/org.json/json -->
+    <dependency>
+      <groupId>org.json</groupId>
+      <artifactId>json</artifactId>
+      <version>20231013</version>
+    </dependency>
+    
+    <!-- https://mvnrepository.com/artifact/es.us.isa/json-mutator -->
+    <dependency>
+      <groupId>es.us.isa</groupId>
+      <artifactId>json-mutator</artifactId>
+      <version>0.0.1</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <source>${maven.compiler.source}</source>
+          <target>${maven.compiler.target}</target>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>3.3.0</version>
+        <executions>
+          <execution>
+            <id>make-assembly</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+            <configuration>
+              <archive>
+                <manifest>
+                  <mainClass>com.fishbowl.main.LaunchBot</mainClass>
+                  <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+                  <addDefaultSpecificationEntries>true</addDefaultSpecificationEntries>
+                </manifest>
+              </archive>
+              <finalName>fishbowl</finalName>
+              <appendAssemblyId>false</appendAssemblyId>
+              <descriptorRefs>
+                <descriptorRef>jar-with-dependencies</descriptorRef>
+              </descriptorRefs>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.1.1</version>
+        <executions>
+          <!-- Create configuration files -->
+          <execution>
+            <id>configuration-setup</id>
+            <goals>
+              <goal>java</goal>
+            </goals>
+            <configuration>
+              <mainClass>com.fishbowl.main.ConfigurationSetup</mainClass>
+            </configuration>
+          </execution>
+          <!-- Launch BOTICA -->
+          <execution>
+            <id>launch-botica</id>
+            <goals>
+              <goal>exec</goal>
+            </goals>
+            <configuration>
+              <executable>launch_botica.sh</executable>
+            </configuration>
+          </execution>
+          <!-- Launch collector -->
+          <execution>
+            <id>launch-collector</id>
+            <goals>
+              <goal>java</goal>
+            </goals>
+            <configuration>
+              <mainClass>com.fishbowl.main.LaunchCollector</mainClass>
+            </configuration>
+          </execution>
+          <!-- Generate template -->
+          <execution>
+            <id>generate-template</id>
+            <goals>
+              <goal>java</goal>
+            </goals>
+            <configuration>
+              <mainClass>com.fishbowl.main.GenerateBotTemplates</mainClass>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+```
+
 #### 2.2. Modification of the groupId, artifactId and routes defined in the _pom.xml_ file
 
 #### 2.3. Modification of the defined _Main_ classes
