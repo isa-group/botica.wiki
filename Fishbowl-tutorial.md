@@ -440,9 +440,9 @@ public class FishLauncher extends AbstractLauncher {
 }
 ```
 
-The `_botAction()_` method defines the fish action logic. The current coordinates of the fish are obtained from the bot properties and a random number is generated that will determine the type of movement. Depending on the movement, the fish's coordinates are updated within the fish tank boundaries.
+The `botAction()` method defines the fish action logic. The current coordinates of the fish are obtained from the bot properties and a random number is generated that will determine the type of movement. Depending on the movement, the fish's coordinates are updated within the fish tank boundaries.
 
-The `_createMessage()_` method creates a JSON object representing the message to be published. This message includes the command, the fish silhouette and its current X and Y coordinates.
+The `createMessage()` method creates a JSON object representing the message to be published. This message includes the command, the fish silhouette and its current X and Y coordinates.
 
 #### 4.2. Creation of _FishManagerLauncher_ class
 
