@@ -377,7 +377,144 @@ For the correct execution of the project it is necessary to create as many _Laun
 The content of this class should be as shown below:
 
 ```java
+ackage com.restestica.launchers;
 
+import static es.us.isa.restest.util.FileManager.createDir;
+
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Collection;
+import java.util.Properties;
+
+import org.json.JSONObject;
+
+import com.botica.launchers.AbstractLauncher;
+import com.restestica.utils.PropertyReader;
+
+import es.us.isa.restest.generators.*;
+import es.us.isa.restest.runners.RESTestLoader;
+import es.us.isa.restest.testcases.TestCase;
+import es.us.isa.restest.util.RESTestException;
+import es.us.isa.restest.writers.restassured.RESTAssuredWriter;
+
+/**
+ * This class is a launcher for generating test cases.
+ */
+public class TestCaseGeneratorLauncher extends AbstractLauncher {
+
+    private static final String BOT_ID_JSON_KEY = "botId";
+
+    private RESTestLoader loader;
+    private AbstractTestCaseGenerator absractTestCaseGenerator;
+    private String generatorType;
+    private String testCasesPath;
+
+    private String propertyFilePath;
+    private String botId;
+
+    public TestCaseGeneratorLauncher(String keyToPublish, String orderToPublish, Properties botProperties) {
+        super(keyToPublish, orderToPublish, botProperties);
+
+        this.propertyFilePath = botProperties.getProperty("bot.propertyFilePath");
+        this.botId = botProperties.getProperty("bot.botId");
+    }
+
+    /**
+     * Generates test cases based on the specified generator type.
+     */
+    @Override
+    protected void botAction() {
+        try {
+            RESTestLoader botLoader = new RESTestLoader(this.propertyFilePath);
+            this.loader = botLoader;
+
+            String botGeneratorType = PropertyReader.readProperty(this.propertyFilePath, "generator");
+            this.generatorType = botGeneratorType;
+
+            AbstractTestCaseGenerator generator = getGenerator(this.loader, this.generatorType);
+            this.absractTestCaseGenerator = generator;
+
+            auxBotAction(this.loader, this.absractTestCaseGenerator);
+        
+        }catch (RESTestException e){
+            logger.error("Error launching test generator: {}", this.botId, e);
+        }
+    }
+
+    @Override
+    protected JSONObject createMessage() {
+        JSONObject message = new JSONObject();
+        message.put("order", this.orderToPublish);
+        message.put(BOT_ID_JSON_KEY, this.botId);
+        message.put("generatorType", this.generatorType);
+        message.put("faultyRatio", this.absractTestCaseGenerator.getFaultyRatio());
+        message.put("nTotalFaulty", this.absractTestCaseGenerator.getnFaulty());
+        message.put("nTotalNominal", this.absractTestCaseGenerator.getnNominal());
+        message.put("maxTriesPerTestCase", this.absractTestCaseGenerator.getMaxTriesPerTestCase());
+        message.put("targetDirJava", this.loader.getTargetDirJava());
+        message.put("allureReportsPath", this.loader.getAllureReportsPath());
+        message.put("experimentName", this.loader.getExperimentName());
+        message.put("propertyFilePath", this.propertyFilePath);
+        message.put("testCasesPath", this.testCasesPath);
+
+        return message;
+    }
+
+    private void auxBotAction(RESTestLoader loader, AbstractTestCaseGenerator generator){
+        Collection<TestCase> testCases = null; 
+        try{
+            testCases = generator.generate();
+        } catch (RESTestException e) {
+            logger.error("Error generating test cases: {}", e.getMessage());
+        }
+
+        String targetDir = loader.getTargetDirJava();
+        try {
+            Files.createDirectories(Paths.get(targetDir));
+        } catch (Exception e) {
+            logger.error("Error creating directory: {}", e.getMessage());
+        }
+        this.testCasesPath = targetDir + "/t.tmp";
+        try (FileOutputStream fos = new FileOutputStream(this.testCasesPath);
+                ObjectOutputStream oos = new ObjectOutputStream(fos)) {
+            oos.writeObject(testCases);
+        } catch (IOException e) {
+            logger.error("Error writing test cases to file: {}", e.getMessage());
+        }
+
+        // Create target directory for test cases if it does not exist
+        createDir(loader.getTargetDirJava());
+
+        // Write (RestAssured) test cases
+        RESTAssuredWriter writer = (RESTAssuredWriter) loader.createWriter();
+        writer.write(testCases);
+    }
+
+    private static AbstractTestCaseGenerator getGenerator(RESTestLoader loader, String generatorType) throws RESTestException {
+        AbstractTestCaseGenerator generator = null;
+
+        switch (generatorType){
+            case "FT":
+                generator = (FuzzingTestCaseGenerator) loader.createGenerator();
+                break;
+            case "RT":
+                generator = (RandomTestCaseGenerator) loader.createGenerator();
+                break;
+            case "CBT":
+                generator = (ConstraintBasedTestCaseGenerator) loader.createGenerator();
+                break;
+            case "ART":
+                generator = (ARTestCaseGenerator) loader.createGenerator();
+                break;
+            default:
+                throw new RESTestException("Property 'generator' must be one of 'FT', 'RT', 'CBT' or 'ART'");
+        }
+        return generator;
+    }
+}
 ```
 
 #### 4.2. Creation of _TestCaseExecutorLauncher_ class
@@ -385,7 +522,85 @@ The content of this class should be as shown below:
 The content of this class should be as shown below:
 
 ```java
+package com.restestica.launchers;
 
+import static es.us.isa.restest.util.FileManager.createDir;
+import static es.us.isa.restest.util.FileManager.deleteDir;
+
+import java.util.Properties;
+
+import org.json.JSONObject;
+
+import com.botica.launchers.AbstractLauncher;
+import com.restestica.utils.PropertyReader;
+
+import es.us.isa.restest.runners.RESTestExecutor;
+
+/**
+ * This class is a launcher for executing test cases generated by generators.
+ */
+public class TestCaseExecutorLauncher extends AbstractLauncher{
+
+    private static final String PROPERTY_FILE_PATH_JSON_KEY = "propertyFilePath";
+    private static final String TEST_CASES_PATH = "testCasesPath";
+
+    public TestCaseExecutorLauncher(String keyToPublish, String orderToPublish, Properties botProperties) {
+        super(keyToPublish, orderToPublish, botProperties);
+    }
+
+    /**
+     * Executes test cases generated.
+     */
+    @Override
+    protected void botAction() {
+
+        String propertyFilePath = messageData.getString(PROPERTY_FILE_PATH_JSON_KEY);
+
+        RESTestExecutor executor = new RESTestExecutor(propertyFilePath, true);
+
+        // Create directories to store test data extracted from the execution
+        String experimentName = PropertyReader.readProperty(propertyFilePath, "experiment.name");
+
+        String testDataDir = PropertyReader.readProperty(propertyFilePath, "data.tests.dir") + "/" + experimentName;
+        String coverageDataDir = PropertyReader.readProperty(propertyFilePath, "data.coverage.dir") + "/" + experimentName;
+        String allureResultsDir = PropertyReader.readProperty(propertyFilePath, "allure.results.dir") + "/" + experimentName;
+        String allureReportDir = PropertyReader.readProperty(propertyFilePath, "allure.report.dir") + "/" + experimentName;
+
+        String deletePreviousResults = PropertyReader.readProperty(propertyFilePath, "deletepreviousresults");
+        if (deletePreviousResults != null && Boolean.parseBoolean(deletePreviousResults)) {
+            deleteDir(testDataDir);
+            deleteDir(coverageDataDir);
+            deleteDir(allureResultsDir);
+            deleteDir(allureReportDir);
+        }
+
+        createDir(testDataDir);
+        createDir(coverageDataDir);
+
+        auxBotAction(executor, propertyFilePath);
+    }
+
+    private void auxBotAction(RESTestExecutor executor, String propertyFilePath) {
+        String allureResultsDirPath = PropertyReader.readProperty(propertyFilePath, "allure.results.dir");
+        String experimentName = PropertyReader.readProperty(propertyFilePath, "experiment.name");
+        System.setProperty("allure.results.directory", allureResultsDirPath + "/" + experimentName);
+        executor.execute();
+    }
+
+    @Override
+    protected JSONObject createMessage() {
+
+        String propertyFilePath = messageData.getString(PROPERTY_FILE_PATH_JSON_KEY);
+        String testCasesPath = messageData.getString(TEST_CASES_PATH);
+
+        JSONObject message = new JSONObject();
+        message.put("order", this.orderToPublish);
+        message.put(PROPERTY_FILE_PATH_JSON_KEY, propertyFilePath);
+        message.put(TEST_CASES_PATH, testCasesPath);
+
+        return message;
+    }
+}
 ```
 
 #### 4.3. Creation of _TestReporterLauncher_ class
@@ -393,7 +608,140 @@ The content of this class should be as shown below:
 The content of this class should be as shown below:
 
 ```java
+package com.restestica.launchers;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.Properties;
+
+import org.json.JSONObject;
+
+import com.botica.launchers.AbstractLauncher;
+import com.restestica.utils.PropertyReader;
+
+import es.us.isa.restest.coverage.CoverageGatherer;
+import es.us.isa.restest.coverage.CoverageMeter;
+import es.us.isa.restest.reporting.AllureReportManager;
+import es.us.isa.restest.reporting.StatsReportManager;
+import es.us.isa.restest.runners.RESTestLoader;
+import es.us.isa.restest.specification.OpenAPISpecification;
+import es.us.isa.restest.testcases.TestCase;
+import es.us.isa.restest.util.AllureAuthManager;
+import es.us.isa.restest.util.RESTestException;
+
+/**
+ * This class is a launcher for generating test reports.
+ */
+public class TestReporterLauncher extends AbstractLauncher {
+    private static final String EXPERIMENT_NAME_PROPERTY = "experiment.name";
+    private static final String PROPERTY_FILE_PATH_JSON_KEY = "propertyFilePath";
+    private static final String TEST_CASES_PATH = "testCasesPath";
+
+    public TestReporterLauncher(String keyToPublish, String orderToPublish, Properties botProperties) {
+        super(keyToPublish, orderToPublish, botProperties);
+    }
+
+    /**
+     * Generates test reports.
+     */
+    @Override
+    protected void botAction() {
+        Collection<TestCase> testCases = new ArrayList<>();
+
+        String propertyFilePath = messageData.getString(PROPERTY_FILE_PATH_JSON_KEY);
+        String testCasesPath = messageData.getString(TEST_CASES_PATH);
+
+        try (FileInputStream fis = new FileInputStream(testCasesPath);
+                ObjectInputStream ois = new ObjectInputStream(fis)) {
+            readTestCasesFromObjectStream(ois, testCases);
+        } catch (IOException e) {
+            logger.error("Error writing test cases to file: {}", e.getMessage());
+        }
+
+        RESTestLoader loader = new RESTestLoader(propertyFilePath, true);
+        try{
+            loader.createGenerator();
+        }catch(RESTestException e){
+            logger.error("Error creating generator: {}", e.getMessage());
+        }
+
+        String experimentName = PropertyReader.readProperty(propertyFilePath, EXPERIMENT_NAME_PROPERTY);
+
+        AllureReportManager allureReportManager = createAllureReportManager(propertyFilePath);
+        StatsReportManager statsReportManager = createStatsReportManager(propertyFilePath);
+        
+        allureReportManager.generateReport();
+        statsReportManager.setTestCases(testCases);
+        statsReportManager.generateReport(experimentName, true);
+    }
+
+    @Override
+    protected JSONObject createMessage() {
+        JSONObject message = new JSONObject();
+        message.put("order", this.orderToPublish);
+
+        return message;
+    }
+
+    private Collection<TestCase> readTestCasesFromObjectStream(ObjectInputStream ois, Collection<TestCase> testCases) throws IOException {
+        try {
+            Object obj = ois.readObject();
+            if (obj instanceof Collection<?>) {
+                Collection<?> aux = (Collection<?>) obj;
+                // TODO: Check how to improve the performance of this loop
+                for (Object o : aux) {
+                    if (o instanceof TestCase) {
+                        testCases.add((TestCase) o);
+                    }
+                }
+            }
+            return testCases;
+        } catch (ClassNotFoundException e) {
+            logger.error("Error reading test cases from file: {}", e.getMessage());
+            return testCases;
+        }
+    }
+
+    private static StatsReportManager createStatsReportManager(String propertyFilePath) {
+
+        String experimentName = PropertyReader.readProperty(propertyFilePath, EXPERIMENT_NAME_PROPERTY);
+        String testDataDir = PropertyReader.readProperty(propertyFilePath, "data.tests.dir") + "/" + experimentName;
+        String coverageDataDir = PropertyReader.readProperty(propertyFilePath, "data.coverage.dir") + "/" + experimentName;
+        boolean enableCSVStats = Boolean.parseBoolean(PropertyReader.readProperty(propertyFilePath, "stats.csv"));
+        boolean enableInputCoverage = Boolean.parseBoolean(PropertyReader.readProperty(propertyFilePath, "coverage.input"));
+        boolean enableOutputCoverage = Boolean.parseBoolean(PropertyReader.readProperty(propertyFilePath, "coverage.output"));
+        String OAISpecPath = PropertyReader.readProperty(propertyFilePath, "oas.path");
+
+        OpenAPISpecification spec = new OpenAPISpecification(OAISpecPath);
+
+		CoverageMeter coverageMeter = new CoverageMeter(new CoverageGatherer(spec));
+
+		return new StatsReportManager(testDataDir, coverageDataDir, enableCSVStats, enableInputCoverage,
+					enableOutputCoverage, coverageMeter);
+	}
+
+    private static AllureReportManager createAllureReportManager(String propertyFilePath) {
+		AllureReportManager arm = null;
+        String experimentName = PropertyReader.readProperty(propertyFilePath, EXPERIMENT_NAME_PROPERTY);
+        String allureResultsDir = PropertyReader.readProperty(propertyFilePath, "allure.results.dir") + "/" + experimentName;
+        String allureReportDir = PropertyReader.readProperty(propertyFilePath, "allure.report.dir") + "/" + experimentName;
+        String confPath = PropertyReader.readProperty(propertyFilePath, "conf.path");
+        String OAISpecPath = PropertyReader.readProperty(propertyFilePath, "oas.path");
+		
+        //Find auth property names (if any)
+        List<String> authProperties = AllureAuthManager.findAuthProperties(new OpenAPISpecification(OAISpecPath), confPath);
+
+        arm = new AllureReportManager(allureResultsDir, allureReportDir, authProperties);
+        arm.setEnvironmentProperties(propertyFilePath);
+        arm.setHistoryTrend(true);
+		
+		return arm;
+	}
+}
 ```
 
 For more information about the bot _Launcher_ classes, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Launcher-classes).
