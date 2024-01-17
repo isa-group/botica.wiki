@@ -259,9 +259,15 @@ It will be necessary to remove the _ExampleLauncher.java_ class, which is locate
 
 #### 3.1. _allure_ folder
 
+Create a folder with the name _allure_ in the root directory and insert there the same content that this folder has in [RESTest](https://github.com/isa-group/RESTest/tree/master/allure).
+
 #### 3.2. _Ex4_CBTGeneration_ folder
 
+Create a folder with the name _Ex4_CBTGeneration_ in the path `src/main/resources/Examples/`, and insert in it the same content as the folder referred to in the following [link](https://github.com/migromarj/BOTICA-RESTest/tree/main/src/main/resources/Examples/Ex4_CBTGeneration).
+
 #### 3.3. _Ex5_CBTGeneration_ folder
+
+Create a folder with the name _Ex5_CBTGeneration_ in the path `src/main/resources/Examples/`, and insert in it the same content as the folder referred to in the following [link](https://github.com/migromarj/BOTICA-RESTest/tree/main/src/main/resources/Examples/Ex5_CBTGeneration).
 
 #### 3.4. _allure-categories.json_ file
 
