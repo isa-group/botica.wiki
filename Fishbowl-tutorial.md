@@ -35,7 +35,7 @@ The first step is to rename the base path of the project, modifying it from `src
 #### 2.2. Modification of the groupId, artifactId and routes defined in the _pom.xml_ file
 
 Since the base path of our project has been modified, it is necessary to make some modifications to the pom.xml file:
-* Modify the _groupId_ attribute of `com.template` to `com.fishbowl`
+* Modify the _groupId_ attribute of `com.template` to `com.fishbowl`.
 * Change the _finalName_ attribute of the plugin that generates the jar artifact from `template` to `fishbowl`.
 * Change the _mainClass_ attribute of the different plugins in the project so that instead of starting with `com.template` it starts with `com.fishbowl`.
 
