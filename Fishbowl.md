@@ -171,6 +171,8 @@ After making the above changes, the pom.xml file will look like this:
 
 #### 2.3. Modification of the defined _Main_ classes
 
+Next, some changes must be made to the classes located in the path `src/main/java/com/fishbowl/launchers`.
+
 ##### 2.3.1. Modification of _ConfigurationSetup.java_
 
 The class package should be changed from package `com.template.main;` to `package com.fishbowl.main;`.
@@ -189,9 +191,11 @@ The class package should be changed from package `com.template.main;` to `packag
 
 #### 2.4. Modification of the defined _properties_ files
 
+Next, some changes must be made to the files located in the path `src/main/resources/BOTICAConfig`.
+
 ##### 2.4.1. Modification of _configuration-setup.properties_
 
-The file located in the path `src/main/resources/BOTICAConfig/configuration-setup.properties` must be modified so that it has the following content:
+The file `configuration-setup.properties` must be modified so that it has the following content:
 
 ```java
 bots.definition.path=src/main/java/com/fishbowl/bots/bots-definition.json
@@ -223,7 +227,7 @@ For more information about the _configuration-setup.properties_ file, you can ac
 
 ##### 2.4.2. Modification of _collector.properties_
 
-The file located in the path `src/main/resources/BOTICAConfig/collector.properties` must be modified so that it has the following content:
+The file located in the path `collector.properties` must be modified so that it has the following content:
 
 ```
 paths.to.observe=/src/main/resources/fishbowl
