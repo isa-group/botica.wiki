@@ -255,7 +255,9 @@ For more information about the _collector.properties_ file, you can access its a
 
 It will be necessary to remove the _ExampleLauncher.java_ class, which is located in the path `src/main/java/com/restestica/launchers`, since it will not be used as a starting point for any of the following steps.
 
-## 3. Creation of our bots properties file
+## 3. Add files necessary for the correct functioning of RESTest
+
+## 4. Creation of our bots properties file
 
 The file located in the path `src/main/java/com/restestica/bots/bots-definition.json` must be modified so that it has the following content:
 
@@ -368,11 +370,11 @@ The file located in the path `src/main/java/com/restestica/bots/bots-definition.
 
 For more information about the content of this bots definition file, you can access its associated section on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Bots-definition-file#example-of-use).
 
-## 4. Creation of our required _Launcher_ classes
+## 5. Creation of our required _Launcher_ classes
 
 For the correct execution of the project it is necessary to create as many _Launcher_ classes as types of bots we have defined. It is important that the name of each of these classes follows the format \<name of the bot type\>Launcher.java, and that they extend from the BOTICA class called _AbstractLauncher_. We will create the different classes in the path `src/main/java/com/restestica/launchers/`.
 
-#### 4.1. Creation of _TestCaseGeneratorLauncher_ class
+#### 5.1. Creation of _TestCaseGeneratorLauncher_ class
 
 The content of this class should be as shown below:
 
@@ -517,7 +519,7 @@ public class TestCaseGeneratorLauncher extends AbstractLauncher {
 }
 ```
 
-#### 4.2. Creation of _TestCaseExecutorLauncher_ class
+#### 5.2. Creation of _TestCaseExecutorLauncher_ class
 
 The content of this class should be as shown below:
 
@@ -603,7 +605,7 @@ public class TestCaseExecutorLauncher extends AbstractLauncher{
 }
 ```
 
-#### 4.3. Creation of _TestReporterLauncher_ class
+#### 5.3. Creation of _TestReporterLauncher_ class
 
 The content of this class should be as shown below:
 
@@ -746,9 +748,9 @@ public class TestReporterLauncher extends AbstractLauncher {
 
 For more information about the bot _Launcher_ classes, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Launcher-classes).
 
-## 5. Project execution
+## 6. Project execution
 
-#### 5.1. Generation of required configuration files
+#### 6.1. Generation of required configuration files
 
 To use the default file located in `src/main/resources/BOTICAConfig/configuration-setup.properties`, run the following maven command at the root of the project:
 
@@ -756,7 +758,7 @@ To use the default file located in `src/main/resources/BOTICAConfig/configuratio
 mvn exec:java@configuration-setup
 ```
 
-#### 5.2. Launch of the BOTICA environment
+#### 6.2. Launch of the BOTICA environment
 
 In case you are using **Windows operating system**, you should run the following command from Git Bash, at the root of the project:
 
@@ -770,7 +772,7 @@ If, on the other hand, you are using a **Unix-based system**, run the following 
 mvn exec:exec@launch-botica
 ```
 
-#### 5.3. Launch of the Collector bot
+#### 6.3. Launch of the Collector bot
 
 To use the default file located in `src/main/resources/BOTICAConfig/collector.properties`, run the following maven command at the root of the project:
 
