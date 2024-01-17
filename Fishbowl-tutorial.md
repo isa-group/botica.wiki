@@ -197,7 +197,7 @@ Next, some changes must be made to the files located in the path `src/main/resou
 
 The file `configuration-setup.properties` must be modified so that it has the following content:
 
-```java
+```properties
 bots.definition.path=src/main/java/com/fishbowl/bots/bots-definition.json
 bots.properties.path=src/main/resources/ConfigurationFiles/
 
@@ -229,7 +229,7 @@ For more information about the _configuration-setup.properties_ file, you can ac
 
 The file located in the path `collector.properties` must be modified so that it has the following content:
 
-```
+```properties
 paths.to.observe=/src/main/resources/fishbowl
 
 local-path.to.copy=tmp/collector
