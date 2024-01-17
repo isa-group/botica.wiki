@@ -810,6 +810,10 @@ public class TestCaseGeneratorLauncher extends AbstractLauncher {
 }
 ```
 
+The `botAction()` method loads a RESTestLoader, reads the generator type, and initializes the test case generator based on the type. It then takes care of generating test cases using the specified generator and writing them to a file.
+
+The `createMessage()` method creates a JSON object representing the message to be published. This message includes the order, information about the generation parameters and the path where the test cases it has generated are stored.
+
 #### 5.2. Creation of _TestCaseExecutorLauncher_ class
 
 The content of this class should be as shown below:
@@ -895,6 +899,10 @@ public class TestCaseExecutorLauncher extends AbstractLauncher{
     }
 }
 ```
+
+The `botAction()` method retrieves the `propertyFilePath` from the message data, creates an instance of RESTestExecutor, and executes the test cases. It also performs operations related to creating directories for storing test data, coverage data, Allure results, and Allure reports.
+
+The `createMessage()` method creates a JSON object representing the message to be published. This message includes the order, the path to the properties file and the path where the test cases are stored.
 
 #### 5.3. Creation of _TestReporterLauncher_ class
 
@@ -1036,6 +1044,8 @@ public class TestReporterLauncher extends AbstractLauncher {
     }
 }
 ```
+
+The `botAction()` method reads test cases from the provided object stream (_testCasesPath_) and sets up a RESTestLoader and generator. It also creates instances of AllureReportManager and StatsReportManager for generating Allure and statistics reports, respectively.
 
 For more information about the bot _Launcher_ classes, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Launcher-classes).
 
