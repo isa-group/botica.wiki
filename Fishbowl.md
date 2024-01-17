@@ -552,7 +552,7 @@ mvn exec:java@configuration-setup
 
 #### 5.2. Launch of the BOTICA environment
 
-In case you are using **Windows operating system**, you should run the following command from Git Bash:
+In case you are using **Windows operating system**, you should run the following command from Git Bash, at the root of the project:
 
 ```
 sh launch_botica.sh
