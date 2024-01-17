@@ -173,11 +173,19 @@ After making the above changes, the pom.xml file will look like this:
 
 ##### 2.3.1. Modification of _ConfigurationSetup.java_
 
+The class package should be changed from package `com.template.main;` to `package com.fishbowl.main;`.
+
 ##### 2.3.2. Modification of _GenerateBotTemplates.java_
+
+The class package should be changed from package `com.template.main;` to `package com.fishbowl.main;`. In addition, the value of the _BOTS_DEFINITION_PATH_ constant must be changed from `src/main/java/com/template/bots` to `src/main/java/com/fishbowl/bots`.
 
 ##### 2.3.3. Modification of _LaunchBot.java_
 
+The class package should be changed from package `com.template.main;` to `package com.fishbowl.main;`. In addition, the value of the _launchersPackage_ variable must be changed from `com.template.launchers` to `com.fishbowl.launchers`.
+
 ##### 2.3.3. Modification of _LaunchCollector.java_
+
+The class package should be changed from package `com.template.main;` to `package com.fishbowl.main;`.
 
 #### 2.4. Modification of the defined _properties_ files
 
