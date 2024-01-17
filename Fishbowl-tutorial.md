@@ -330,7 +330,7 @@ With this content we are indicating that our project will have two types of poss
 
 - **FishManager**: It plays the role of general fish tank manager. Its reactive autonomy responds to the "moveFish" command, allowing it to coordinate and control the behavior of the fish. The fish manager initializes the fish tank with a specific version and an initial state represented by a text string describing the fish tank layout and its dimensions.
 
-For more information about the bot definition file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Bots-definition-file).
+For more information about the bots definition file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Bots-definition-file).
 
 ## 4. Creation of our required _Launcher_ classes
 
