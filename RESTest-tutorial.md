@@ -639,6 +639,32 @@ For more information about the content of this bots definition file, you can acc
 
 For the correct execution of the project it is necessary to create as many _Launcher_ classes as types of bots we have defined. It is important that the name of each of these classes follows the format \<name of the bot type\>Launcher.java, and that they extend from the BOTICA class called _AbstractLauncher_. We will create the different classes in the path `src/main/java/com/restestica/launchers/`.
 
+Before proceeding with the creation of these classes, it is necessary to create the file _PropertyReader.java_ in the path `src/main/java/com/restestica/utils/`, with the following content:
+
+```java
+package com.restestica.utils;
+
+import es.us.isa.restest.util.PropertyManager;
+
+public class PropertyReader {
+
+    private PropertyReader() {
+    }
+
+    public static String readProperty(String userPropertiesFilePath, String propertyName) {
+
+        // Read property from user property file (if provided)
+        String value = PropertyManager.readProperty(userPropertiesFilePath, propertyName);
+
+        // If null, read property from global property file (config.properties)
+        if (value == null)
+            value = PropertyManager.readProperty(propertyName);
+
+        return value;
+    }
+}
+```
+
 #### 5.1. Creation of _TestCaseGeneratorLauncher_ class
 
 The content of this class should be as shown below:
