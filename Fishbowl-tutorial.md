@@ -238,7 +238,7 @@ For more information about the _configuration-setup.properties_ file, you can ac
 
 On the `collector.properties` file a series of changes must be applied:
 
-- We must add the paths from which we want to obtain information stopped by commas, in our case it will be only `/src/main/resources/fishbowl`, so it will be enough to associate it with the property `paths.to.observe`.
+- We must add the paths, from which we want to obtain information, separated by commas. In our case it will be only `/src/main/resources/fishbowl`, so it will be enough to associate it with the property `paths.to.observe`.
 - The period between each collection will be changed from 60 to 10 seconds, for this purpose the value of the `period.to.collect` property must be set to `10`. 
 
 After making those changes, our properties file should have a content equal to the following:
