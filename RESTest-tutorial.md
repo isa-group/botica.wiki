@@ -226,9 +226,11 @@ dummy.dockerfile.path=docker/Dockerfile
 botica.dockerfile.path=Dockerfile
 jar.file.name=restestica
 
-init.volume.script.path=docker/init-volume.sh
+unix.init.volume.script.path=docker/init-volume.sh
+windows.init.volume.script.path=docker/init-volume.bat
 botica.image.name=bot-ica
-main.launch.script=launch_botica.sh
+unix.main.launch.script=launch_botica.sh
+windows.main.launch.script=launch_botica.bat
 ```
 
 For more information about the _configuration-setup.properties_ file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
