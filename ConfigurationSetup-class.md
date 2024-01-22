@@ -24,9 +24,11 @@ Among the configurable properties are:
 * **Path for a dummy Dockerfile** (_dummy.dockerfile.path_): Specifies the path where a dummy Dockerfile used to create the volume will be stored.
 * **Path for the BOTICA Dockerfile** (_botica.dockerfile.path_): Specifies the path where the Dockerfile used to create the BOTICA image will be stored.
 * **Name of the generated JAR file** (_jar.file.name_): The name of the JAR file generated once the application is compiled, and used to configure the network and shared volume of the BOTICA bots.
-* **Path for the volume initialization script** (_init.volume.script.path_): Specifies the path where the script used to initialize the volume with the necessary data will be stored.
+* **Path for the unix volume initialization script** (_unix.init.volume.script.path_): Specifies the path where the script used to initialize the volume, in Unix systems, with the necessary data will be stored.
+* **Path for the windows volume initialization script** (_windows.init.volume.script.path_): Specifies the path where the script used to initialize the volume, in Windows systems, with the necessary data will be stored.
 * **BOTICA image name** (_botica.image.name_): The name to be used for the BOTICA image.
-* **Path for the main launching script** (_main.launch.script_): The path where the script used to launch the BOTICA bots will be stored.
+* **Path for the unix main launching script** (_unix.main.launch.script_): The path where the script used to launch the BOTICA bots in Unix systems will be stored.
+* **Path for the windows main launching script** (_windows.main.launch.script_): The path where the script used to launch the BOTICA bots in Windows systems will be stored.
 
 ### Example of the file content
 
@@ -52,9 +54,11 @@ dummy.dockerfile.path=docker/Dockerfile
 botica.dockerfile.path=Dockerfile
 jar.file.name=restestica
 
-init.volume.script.path=docker/init-volume.sh
+unix.init.volume.script.path=docker/init-volume.sh
+windows.init.volume.script.path=docker/init-volume.bat
 botica.image.name=bot-ica
-main.launch.script=launch_botica.sh
+unix.main.launch.script=launch_botica.sh
+windows.main.launch.script=launch_botica.bat
 ```
 
 ## Class operation
