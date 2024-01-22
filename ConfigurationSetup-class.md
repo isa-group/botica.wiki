@@ -108,14 +108,26 @@ _ConfigurationSetup_ acts as an initialization script that calls several static 
     * **Action**: Create a Dockerfile specifically for launching the bots with the necessary configurations to build the Docker image.
     * **Result**: A Dockerfile is generated for launching the bots in the specified location.
 
-* <ins>createInitVolumeScript method</ins>: 
+* <ins>createUnixInitVolumeScript method</ins>: 
 
-    * **Input**: _init.volume.script.path_ is the path where the volume initialization script will be generated.
-    * **Action**: Creates a Bash script that initializes a Docker volume, copying necessary files.
+    * **Input**: _unix.init.volume.script.path_ is the path where the volume initialization script will be generated.
+    * **Action**: Creates a Bash script to Unix systems that initializes a Docker volume, copying necessary files.
     * **Result**: A volume initialization script is generated at the specified location.
 
-* <ins>createMainScript method</ins>: 
+* <ins>createWindowsInitVolumeScript method</ins>: 
 
-    * **Input**: _main.launch.script_, _dummy.dockerfile.path_, _init.volume.script.path_, _docker.compose.path_, _botica.dockerfile.path_, and _botica.image.name_ are parameters that specify the path where the main script will be generated, the path to the Dockerfile Dummy file, the path to the volume initialization script, the path to the docker-compose file, the path to the Dockerfile to create the image that will launch the bots, and the name of that image, respectively.
-    * **Action**: Creates a main script that executes steps to build Docker images, start the volume and execute the docker-compose file.
+    * **Input**: _windows.init.volume.script.path_ is the path where the volume initialization script will be generated.
+    * **Action**: Creates a Bash script to Windows systems that initializes a Docker volume, copying necessary files.
+    * **Result**: A volume initialization script is generated at the specified location.
+
+* <ins>createUnixMainScript method</ins>: 
+
+    * **Input**: _unix.main.launch.script_, _dummy.dockerfile.path_, _unix.init.volume.script.path_, _docker.compose.path_, _botica.dockerfile.path_, and _botica.image.name_ are parameters that specify the path where the main script will be generated, the path to the Dockerfile Dummy file, the path to the volume initialization script, the path to the docker-compose file, the path to the Dockerfile to create the image that will launch the bots, and the name of that image, respectively.
+    * **Action**: Creates a main script to Unix systems that executes steps to build Docker images, start the volume and execute the docker-compose file.
+    * **Result**: A main script is generated at the specified location.
+
+* <ins>createWindowsMainScript method</ins>: 
+
+    * **Input**: _unix.main.launch.script_, _dummy.dockerfile.path_, _unix.init.volume.script.path_, _docker.compose.path_, _botica.dockerfile.path_, and _botica.image.name_ are parameters that specify the path where the main script will be generated, the path to the Dockerfile Dummy file, the path to the volume initialization script, the path to the docker-compose file, the path to the Dockerfile to create the image that will launch the bots, and the name of that image, respectively.
+    * **Action**: Creates a main script to Windows systems that executes steps to build Docker images, start the volume and execute the docker-compose file.
     * **Result**: A main script is generated at the specified location.
