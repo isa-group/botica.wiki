@@ -246,7 +246,7 @@ For more information about the _configuration-setup.properties_ file, you can ac
 
 On the `collector.properties` file a series of changes must be applied:
 
-- We must add the routes, of which we want to obtain information, separated by commas, in our case we will have to add to the property `paths.to.observe` the following ones:
+- We must add the paths, from which we want to obtain information, separated by commas, in our case we will have to add to the property `paths.to.observe` the following ones:
     - /target/allure-results
     - /target/coverage-data
     - /target/test-data
