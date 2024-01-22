@@ -200,7 +200,7 @@ On the `configuration-setup.properties` file a series of changes must be applied
 - For the property that defines where the bot definition file is located, we must update the path with respect to the changes made above. Thus, the `bots.definition.path` property will have the value `src/main/java/com/fishbowl/bots/bots/bots-definition.json`.
 - A more descriptive name can be associated to the exchange to be created in RabbitMQ. For example, we can define it to be `fishbowl_exchange`, associating this value to the `rabbitmq.exchange` property.
 - It will be important to modify the name of the generated jar file. In our case we will have to assign to the property `jar.file.name` as value `fishbowl`, since it was the name that we indicated in the pom.xml for the generated jar.
-- In order to further customize our execution environment, it is possible to indicate a name for the BOTICA image that will be generated for the launching of the bots. To do so, the `fishbowl` value will be assigned to the `jar.file.name` property.
+- In order to further customize our execution environment, it is possible to indicate a name for the BOTICA image that will be generated for the launching of the bots. To do so, the `fishbowl` value will be assigned to the `botica.image.name` property.
 
 After making those changes, our properties file should have a content equal to the following:
 
