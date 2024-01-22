@@ -84,6 +84,8 @@ The class contains a series of attributes that store information related to the 
 * **dummyDockerfilePath**: Path to store the dummy Dockerfile used to create the volume.
 * **boticaDockerfilePath**: Path to store the Dockerfile used to create the BOTICA image.
 * **jarFileName**: Name of the JAR file generated, used to launch the BOTICA bots and configure the network and shared volume.
-* **initVolumeScriptPath**: Path to store the script used to initialize the volume with the necessary data.
+* **unixInitVolumeScriptPath**: Path to store the script used to initialize the volume, in Unix systems, with the necessary data.
+* **windowsInitVolumeScriptPath**: Path to store the script used to initialize the volume, in Windows systems, with the necessary data.
 * **boticaImageName**: Name to use for the BOTICA image.
-* **mainLaunchScript**: Path to store the script used to launch the BOTICA bots.
+* **unixMainLaunchScript**: Path to store the script used to launch the BOTICA bots in Unix systems.
+* **windowsMainLaunchScript**: Path to store the script used to launch the BOTICA bots in Windows systems.
