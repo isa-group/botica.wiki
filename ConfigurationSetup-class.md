@@ -93,7 +93,7 @@ _ConfigurationSetup_ acts as an initialization script that calls several static 
 
     * **Input**: _docker.compose.path_ is the path where the docker-compose file will be generated. _rabbitmq.ports.configuration.path_, _rabbitmq.connection.path_, _rabbitmq.amqp.port_, _rabbitmq.ui.port_ are parameters that specify the path where the port configuration file will be generated, the path where the broker configuration file will be generated, the port selected by the user to make use of the AMQP protocol and the port to access the broker UI, respectively.
     
-* **Action**: Creates a docker-compose file that defines services for RabbitMQ and for each bot, as well as network and volume configurations.
+    * **Action**: Creates a docker-compose file that defines services for RabbitMQ and for each bot, as well as network and volume configurations.
     * **Result**: A docker-compose file is generated at the specified location.
 
 * <ins>createDummyDockerfile method</ins>: 
