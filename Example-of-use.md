@@ -462,9 +462,11 @@ dummy.dockerfile.path=docker/Dockerfile
 botica.dockerfile.path=Dockerfile
 jar.file.name=restestica
 
-init.volume.script.path=docker/init-volume.sh
+unix.init.volume.script.path=docker/init-volume.sh
+windows.init.volume.script.path=docker/init-volume.bat
 botica.image.name=bot-ica
-main.launch.script=launch_botica.sh
+unix.main.launch.script=launch_botica.sh
+windows.main.launch.script=launch_botica.bat
 ```
 
 For more information on each of these properties, please refer to its respective section in the [Wiki](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
@@ -949,14 +951,16 @@ The purpose of this Bash script is to launch the entire BOTICA environment for o
 
 Once all the necessary configuration files have been generated, it is possible to launch the BOTICA environment:
 
-- In case you are using **Windows operating system**, you should run the following command from Git Bash:
+- In case you are using **Windows operating system**, you should run the following maven command at the root of the project:
+
     ```
-    sh launch_botica.sh
+    mvn exec:exec@launch-botica-windows
     ```
 
-- If, on the other hand, you are using a **Unix-based system**, run the following maven command at the root of the project:
+- If, on the other hand, you are using a **Unix-based system**, you should run the following maven command at the root of the project:
+
     ```
-    mvn exec:exec@launch-botica
+    mvn exec:exec@launch-botica-unix
     ```
 
 ## 6. Launch Collector bot
