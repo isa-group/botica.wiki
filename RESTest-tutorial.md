@@ -244,10 +244,19 @@ For more information about the _configuration-setup.properties_ file, you can ac
 
 ##### 2.4.2. Modification of _collector.properties_
 
-The file `collector.properties` must be modified so that it has the following content:
+On the `collector.properties` file a series of changes must be applied:
+
+- We must add the routes, of which we want to obtain information, separated by commas, in our case we will have to add to the property `paths.to.observe` the following ones:
+    - /target/allure-results
+    - /target/coverage-data
+    - /target/test-data
+    - /src/main/resources/Examples/Ex4_CBTGeneration/allure_report
+    - /src/main/resources/Examples/Ex5_CBTGeneration/allure_report
+
+After making those changes, our properties file should have a content equal to the following:
 
 ```properties
-paths.to.observe=/src/main/resources/fishbowl
+paths.to.observe=/target/allure-results,/target/coverage-data,/target/test-data,/src/main/resources/Examples/Ex4_CBTGeneration/allure_report,/src/main/resources/Examples/Ex5_CBTGeneration/allure_report
 
 local-path.to.copy=tmp/collector
 container.name=collector
@@ -255,7 +264,7 @@ image.name=dummy
 windows.docker.host=tcp://127.0.0.1:2375
 
 initial-delay.to.collect=10
-period.to.collect=10
+period.to.collect=60
 ```
 
 For more information about the _collector.properties_ file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class#configurable-properties).
