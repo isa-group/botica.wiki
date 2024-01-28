@@ -24,3 +24,9 @@ host=localhost
 
 ## Class operation
 
+The LaucnShutdown uses the ShutdownUtils.shutdown() method to proceed with the closing process. For that, the following logical steps are followed:
+
+1.	A message will be sent to the rabbitMq broker to the “shutdown_exchange”, a fanout exchange dedicated to the shutdown process. Every boy has a queue connected to it with an asynchronous connection.
+2.	A connection will be established with the same broker to receive the message of the bots that have meet their shutdown condition, and the will be removed from the pending bots list. At the same time, a timer will start to notify the user which bots are still missing and ask if the user wants to procced with shutdown anyway, if the user says no then the timer for asking would re-start.
+3.	The closing command, either docker-compose down or stop, will be once the pending bots list is empty or the user forces a shutdown when its asked. This would print the result of the command in the stack and exit the shutdown process.
+
