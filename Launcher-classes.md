@@ -47,7 +47,13 @@ public class CustomBotLauncher extends AbstractLauncher {
     protected JSONObject createMessage() {
         // Creation of the message with bot-specific information
         // Inclusion of key properties
-    } 
+    }
+    // Shutdown condition.
+    @Override
+    protected abstract boolean shutdownCondition(){
+        // The shutdown condition of the bot
+    }
+
 }
 ```
 
@@ -56,6 +62,7 @@ Among the key elements found in the code extract, the following are worth mentio
 * **Constructor**: always receives the publication key, publication order and bot-specific properties as parameters.
 * **_botAction()_ method**: Contains the core logic of the action that the bot will perform. The specific task associated to the bot type is implemented here.
 * **_createMessage()_ method**: Defines the creation of the message to be sent to the messaging broker upon completion of the bot action. It includes relevant information for the communication, such as specific keys or required data.
+* **_shutdownCondition()_ method**: Defines the condition that the bot needs to fulfill to be ready for shutdown. On shutdown command, this condition will be checked in 10 second periods until fulfilled, having to return true once fullfilled. Shutdown can be forced from outside when performing the shutdown process, for more info refer too the Shutdown launcher page of this wiki.
 
 ## Access to properties
 
