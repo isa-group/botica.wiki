@@ -1,1 +1,1 @@
-a
+This page talks about the program defined in Java that is responsible for sending messages to all bots through the rabbit broker, to do a proper shutdown of the system in which each bot meets its defined condition of shutdown before proceeding.
