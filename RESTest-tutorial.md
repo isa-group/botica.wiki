@@ -4,7 +4,7 @@ Here you will find a detailed step-by-step guide, with all the necessary resourc
 
 #### 1.1. Install BOTICA as a local dependency
 
-Clone or download BOTICA from the [repository](https://github.com/migromarj/BOTICA).
+Clone or download BOTICA from the [repository](https://github.com/isa-group/BOTICA).
 
 Compile the project by opening a terminal at the root of the project and running the following Maven command to compile and package BOTICA:
 
@@ -20,7 +20,7 @@ mvn install:install-file -Dfile=botica.jar -DgroupId=com.botica -DartifactId=bot
 
 #### 1.2. Create the project using BOTICA template
 
-Create a new repository on GitHub for this tutorial using the [BOTICA template for Java](https://github.com/migromarj/BOTICA-java-template) as a basis.
+Create a new repository on GitHub for this tutorial using the [BOTICA template for Java](https://github.com/isa-group/BOTICA-java-template) as a basis.
 
 #### 1.3. Download or clone the project from the created repository
 
@@ -250,7 +250,7 @@ unix.main.launch.script=launch_botica.sh
 windows.main.launch.script=launch_botica.bat
 ```
 
-For more information about the _configuration-setup.properties_ file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
+For more information about the _configuration-setup.properties_ file, you can access its associated page on the [Wiki](https://github.com/isa-group/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
 
 ##### 2.4.2. Modification of _collector.properties_
 
@@ -277,7 +277,7 @@ initial-delay.to.collect=10
 period.to.collect=60
 ```
 
-For more information about the _collector.properties_ file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class#configurable-properties).
+For more information about the _collector.properties_ file, you can access its associated page on the [Wiki](https://github.com/isa-group/BOTICA/wiki/LaunchCollector-class#configurable-properties).
 
 #### 2.5. Removal of _ExampleLauncher.java_ class
 
@@ -291,11 +291,11 @@ Create a folder with the name _allure_ in the root directory and insert there th
 
 #### 3.2. _Ex4_CBTGeneration_ folder
 
-Create a folder with the name _Ex4_CBTGeneration_ in the path `src/main/resources/Examples/`, and insert in it the same content as the folder referred to in the following [link](https://github.com/migromarj/BOTICA-RESTest/tree/main/src/main/resources/Examples/Ex4_CBTGeneration).
+Create a folder with the name _Ex4_CBTGeneration_ in the path `src/main/resources/Examples/`, and insert in it the same content as the folder referred to in the following [link](https://github.com/isa-group/BOTICA-RESTest/tree/main/src/main/resources/Examples/Ex4_CBTGeneration).
 
 #### 3.3. _Ex5_CBTGeneration_ folder
 
-Create a folder with the name _Ex5_CBTGeneration_ in the path `src/main/resources/Examples/`, and insert in it the same content as the folder referred to in the following [link](https://github.com/migromarj/BOTICA-RESTest/tree/main/src/main/resources/Examples/Ex5_CBTGeneration).
+Create a folder with the name _Ex5_CBTGeneration_ in the path `src/main/resources/Examples/`, and insert in it the same content as the folder referred to in the following [link](https://github.com/isa-group/BOTICA-RESTest/tree/main/src/main/resources/Examples/Ex5_CBTGeneration).
 
 #### 3.4. _allure-categories.json_ file
 
@@ -661,7 +661,7 @@ The file located in the path `src/main/java/com/restestica/bots/bots-definition.
 ]
 ```
 
-For more information about the content of this bots definition file, you can access its associated section on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Bots-definition-file#example-of-use).
+For more information about the content of this bots definition file, you can access its associated section on the [Wiki](https://github.com/isa-group/BOTICA/wiki/Bots-definition-file#example-of-use).
 
 ## 5. Creation of our required _Launcher_ classes
 
@@ -1089,7 +1089,7 @@ public class TestReporterLauncher extends AbstractLauncher {
 
 The `botAction()` method reads test cases from the provided object stream (_testCasesPath_) and sets up a RESTestLoader and generator. It also creates instances of AllureReportManager and StatsReportManager for generating Allure and statistics reports, respectively.
 
-For more information about the bot _Launcher_ classes, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Launcher-classes).
+For more information about the bot _Launcher_ classes, you can access its associated page on the [Wiki](https://github.com/isa-group/BOTICA/wiki/Launcher-classes).
 
 ## 6. Project execution
 
