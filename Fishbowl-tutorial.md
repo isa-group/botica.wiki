@@ -4,7 +4,7 @@ Here you will find a detailed step-by-step guide, with all the necessary resourc
 
 #### 1.1. Install BOTICA as a local dependency
 
-Clone or download BOTICA from the [repository](https://github.com/migromarj/BOTICA).
+Clone or download BOTICA from the [repository](https://github.com/isa-group/BOTICA).
 
 Compile the project by opening a terminal at the root of the project and running the following Maven command to compile and package BOTICA:
 
@@ -20,7 +20,7 @@ mvn install:install-file -Dfile=botica.jar -DgroupId=com.botica -DartifactId=bot
 
 #### 1.2. Create the project using BOTICA template
 
-Create a new repository on GitHub for this tutorial using the [BOTICA template for Java](https://github.com/migromarj/BOTICA-java-template) as a basis.
+Create a new repository on GitHub for this tutorial using the [BOTICA template for Java](https://github.com/isa-group/BOTICA-java-template) as a basis.
 
 #### 1.3. Download or clone the project from the created repository
 
@@ -242,7 +242,7 @@ unix.main.launch.script=launch_botica.sh
 windows.main.launch.script=launch_botica.bat
 ```
 
-For more information about the _configuration-setup.properties_ file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
+For more information about the _configuration-setup.properties_ file, you can access its associated page on the [Wiki](https://github.com/isa-group/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
 
 ##### 2.4.2. Modification of _collector.properties_
 
@@ -265,7 +265,7 @@ initial-delay.to.collect=10
 period.to.collect=10
 ```
 
-For more information about the _collector.properties_ file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class#configurable-properties).
+For more information about the _collector.properties_ file, you can access its associated page on the [Wiki](https://github.com/isa-group/BOTICA/wiki/LaunchCollector-class#configurable-properties).
 
 #### 2.5. Removal of _ExampleLauncher.java_ class
 
@@ -354,7 +354,7 @@ With this content we are indicating that our project will have two types of poss
 
 - **FishManager**: It plays the role of general fish tank manager. Its reactive autonomy responds to the "moveFish" command, allowing it to coordinate and control the behavior of the fish. The fish manager initializes the fish tank with a specific version and an initial state represented by a text string describing the fish tank layout and its dimensions.
 
-For more information about the bots definition file, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Bots-definition-file).
+For more information about the bots definition file, you can access its associated page on the [Wiki](https://github.com/isa-group/BOTICA/wiki/Bots-definition-file).
 
 ## 4. Creation of our required _Launcher_ classes
 
@@ -572,7 +572,7 @@ public class Fishbowl {
 
 The Fishbowl class is a utility that represents the state of the fishbowl. When initialized with the initial state of the fishbowl, it provides methods to obtain the silhouette of a fish at a specific position, update the position of a fish, and obtain the complete representation of the fishbowl. The information is stored and manipulated in the form of text strings, facilitating the visualization and modification of the fish tank.
 
-For more information about the bot _Launcher_ classes, you can access its associated page on the [Wiki](https://github.com/migromarj/BOTICA/wiki/Launcher-classes).
+For more information about the bot _Launcher_ classes, you can access its associated page on the [Wiki](https://github.com/isa-group/BOTICA/wiki/Launcher-classes).
 
 ## 5. Project execution
 
