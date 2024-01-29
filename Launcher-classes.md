@@ -62,8 +62,12 @@ Among the key elements found in the code extract, the following are worth mentio
 * **Constructor**: always receives the publication key, publication order and bot-specific properties as parameters.
 * **_botAction()_ method**: Contains the core logic of the action that the bot will perform. The specific task associated to the bot type is implemented here.
 * **_createMessage()_ method**: Defines the creation of the message to be sent to the messaging broker upon completion of the bot action. It includes relevant information for the communication, such as specific keys or required data.
-* **_shutdownCondition()_ method**: Defines the condition that the bot needs to fulfill to be ready for shutdown. On shutdown command, this condition will be checked in 10 second periods until fulfilled, having to return true once fullfilled. Shutdown can be forced from outside when performing the shutdown process, for more info refer too the Shutdown launcher page of this wiki.
+* **_shutdownCondition()_ method**: Defines the condition that the bot needs to fulfill to be ready for shutdown. On shutdown command, this condition will be checked in 10 second periods until fulfilled, having to return true once fullfilled. Shutdown can be forced from outside when performing the shutdown process, for more info refer too the LaunchShutdown page of this wiki.
 
 ## Access to properties
 
 Each implementation of the Launcher class has access to the properties defined in the bot properties file through the botProperties variable. This allows users to customize and configure the bot action according to their requirements.
+
+## Shutdown asynchronous connection  
+
+Each launcher when launching a bot will create a connection to the rabbitMq broker to the “shutdown_exchange” exchange binding it with a queue named botId +“shutdown.queue” being botId an unique identifier. The exchange name and queue names are reserved names for Botica in the rabbitMq broker and we don’t recommend using them for other purposes. After connecting it will consume this queue asynchronously, waiting for the shutdown trigger.  For more info on shutdown please refer to the LaunchShutdown page of this wiki.
