@@ -835,6 +835,11 @@ public class TestCaseGeneratorLauncher extends AbstractLauncher {
         }
         return generator;
     }
+
+    @Override
+    protected boolean shutdownCondition() {
+        return true;
+    }
 }
 ```
 
@@ -924,6 +929,11 @@ public class TestCaseExecutorLauncher extends AbstractLauncher{
         message.put(TEST_CASES_PATH, testCasesPath);
 
         return message;
+    }
+
+    @Override
+    protected boolean shutdownCondition() {
+        return false;
     }
 }
 ```
@@ -1021,7 +1031,6 @@ public class TestReporterLauncher extends AbstractLauncher {
             Object obj = ois.readObject();
             if (obj instanceof Collection<?>) {
                 Collection<?> aux = (Collection<?>) obj;
-                // TODO: Check how to improve the performance of this loop
                 for (Object o : aux) {
                     if (o instanceof TestCase) {
                         testCases.add((TestCase) o);
@@ -1069,6 +1078,11 @@ public class TestReporterLauncher extends AbstractLauncher {
         arm.setHistoryTrend(true);
 		
 	return arm;
+    }
+
+    @Override
+    protected boolean shutdownCondition() {
+        return true;
     }
 }
 ```
