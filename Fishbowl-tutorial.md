@@ -461,6 +461,11 @@ public class FishLauncher extends AbstractLauncher {
         message.put("fishYPosition", fishYPosition);
         return message;
     }
+
+    @Override
+    protected boolean shutdownCondition() {
+        return true;
+    }
 }
 ```
 
@@ -521,6 +526,11 @@ public class FishManagerLauncher extends AbstractLauncher {
     protected JSONObject createMessage() {
         JSONObject message = new JSONObject();
         return message;
+    }
+
+    @Override
+    protected boolean shutdownCondition() {
+        return false;
     }
 }
 ```
