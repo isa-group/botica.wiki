@@ -1,4 +1,4 @@
-This page shows an example of the use of the BOTICA architecture, starting from a [base BOTICA template for Java](https://github.com/migromarj/BOTICA-java-template).
+This page shows an example of the use of the BOTICA architecture, starting from a [base BOTICA template for Java](https://github.com/isa-group/BOTICA-java-template).
 
 ## 1. Creation of a bots definition file
 
@@ -119,15 +119,15 @@ This command generates a bots definition file adapted to the [RESTest](https://g
 ]
 ```
 
-You can see a complete description of this file in our [Wiki](https://github.com/migromarj/BOTICA/wiki/Bot-definition-file#example-of-use).
+You can see a complete description of this file in our [Wiki](https://github.com/isa-group/BOTICA/wiki/Bot-definition-file#example-of-use).
 
 ## 2. Creation of Launcher classes for each bot type
 
-It is necessary to create a [Launcher class](https://github.com/migromarj/BOTICA/wiki/Launcher-classes) for each bot type defined in the configuration file. Each of these classes must be inside the package specified inside the _launchersPackage_ variable in the _LaunchBot_ class. In addition, each file containing the Launcher class of a bot type must be named as _\<botType\>Launcher.java_.
+It is necessary to create a [Launcher class](https://github.com/isa-group/BOTICA/wiki/Launcher-classes) for each bot type defined in the configuration file. Each of these classes must be inside the package specified inside the _launchersPackage_ variable in the _LaunchBot_ class. In addition, each file containing the Launcher class of a bot type must be named as _\<botType\>Launcher.java_.
 
 In our case, for RESTest, a total of 3 classes must be created: TestCaseGeneratorLauncher.java, TestCaseExecutorLauncher.java, and TestReporterLauncher.java.
 
-If you want to learn more about the content of the Launcher classes, you can consult their associated [Wiki page](https://github.com/migromarj/BOTICA/wiki/Launcher-classes).
+If you want to learn more about the content of the Launcher classes, you can consult their associated [Wiki page](https://github.com/isa-group/BOTICA/wiki/Launcher-classes).
 
 ### 2.1. _TestCaseGeneratorLauncher.java_ file
 
@@ -469,7 +469,7 @@ unix.main.launch.script=launch_botica.sh
 windows.main.launch.script=launch_botica.bat
 ```
 
-For more information on each of these properties, please refer to its respective section in the [Wiki](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
+For more information on each of these properties, please refer to its respective section in the [Wiki](https://github.com/isa-group/BOTICA/wiki/ConfigurationSetup-class#configurable-properties).
 
 ### 3.2. _collector.properties_ file
 
@@ -487,7 +487,7 @@ initial-delay.to.collect=10
 period.to.collect=60
 ```
 
-For more information on each of these properties, please refer to its respective section in the [Wiki](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class#configurable-properties).
+For more information on each of these properties, please refer to its respective section in the [Wiki](https://github.com/isa-group/BOTICA/wiki/LaunchCollector-class#configurable-properties).
 
 ## 4. Generation of configuration files
 
@@ -497,7 +497,7 @@ Once the configuration file has been created, it is possible to generate all the
 mvn exec:java@configuration-setup -Dexec.args="path/to/configuration-setup.properties/file"
 ```
 
-For more information about the class associated with the generation of configuration files, please refer to its information in the [Wiki](https://github.com/migromarj/BOTICA/wiki/ConfigurationSetup-class).
+For more information about the class associated with the generation of configuration files, please refer to its information in the [Wiki](https://github.com/isa-group/BOTICA/wiki/ConfigurationSetup-class).
 
 ### 4.1. Bot configuration files
 
@@ -971,4 +971,4 @@ If with the BOTICA environment running you want to launch the Collector bot, in 
 mvn exec:java@launch-collector -Dexec.args="path/to/collector.properties/file"
 ```
 
-For more information about the class associated with the Collector bot launch, please refer to its information in the [Wiki](https://github.com/migromarj/BOTICA/wiki/LaunchCollector-class).
+For more information about the class associated with the Collector bot launch, please refer to its information in the [Wiki](https://github.com/isa-group/BOTICA/wiki/LaunchCollector-class).
