@@ -160,6 +160,16 @@ After making the above changes, the pom.xml file will look like this:
               <mainClass>com.restestica.main.LaunchCollector</mainClass>
             </configuration>
           </execution>
+          <!-- Launch shutdown -->
+          <execution>
+            <id>launch-shutdown</id>
+            <goals>
+              <goal>java</goal>
+            </goals>
+            <configuration>
+              <mainClass>com.restestica.main.LaunchShutdown</mainClass>
+            </configuration>
+          </execution>
           <!-- Generate template -->
           <execution>
             <id>generate-template</id>
