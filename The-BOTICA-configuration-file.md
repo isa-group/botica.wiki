@@ -1,3 +1,21 @@
+## Contents
+1. [Overview](#overview)
+2. [Broker top-level element](#broker-top-level-element)
+   1. [type](#type)
+   2. [RabbitMQ configuration properties](#rabbitmq-configuration-properties)
+3. [Bots top-level element](#bots-top-level-element)
+4. [Bot type object](#bot-type-object)
+   1. [image](#image)
+   2. [mount](#mount)
+   3. [lifecycle](#lifecycle)
+   4. [publish](#publish)
+   5. [subscribe](#subscribe)
+   6. [instances](#instances)
+      1. [persistent](#persistent)
+      2. [lifecycle](#lifecycle-1)
+      3. [environment](#environment)
+
+## Overview
 > [!NOTE]
 > BOTICA currently supports both YAML and JSON configuration file formats. This page shows the BOTICA configuration file specification in YAML, which is recommended, although a JSON configuration file would follow this same specification.
 
@@ -36,8 +54,15 @@ port: 5672
 ```
 
 ## Bots top-level element
-The top-level `bots` property contains all the bot type specifications to launch BOTICA.
+The top-level `bots` property contains all the bot type objects providing their configurations to launch BOTICA.
+```yaml
+bots:
+  bot-1: {...}
+  bot-2: {...}
+  bot-3: {...}
+```
 
+## Bot type object
 ### image
 The container image of the bot type.
 ```yaml
@@ -103,7 +128,7 @@ bots:
     subscribe: [ "subscribe-key" ]
 ```
 
-### instaces
+### instances
 The instances of this bot type that BOTICA will deploy.
 ```yaml
 bots:
@@ -125,6 +150,6 @@ bots:
 #### persistent
 Whether the bot is persistent or not. A persistent bot will not shut down after the execution of its job. Defaults to `true`.
 #### lifecycle
-Option to override the lifecycle configuration of the bot's type.
+Option to override the [lifecycle configuration of the bot's type](#lifecycle).
 #### environment
 The list of the environment variables to pass to the bot's container.
