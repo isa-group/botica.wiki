@@ -1,10 +1,12 @@
 ## Contents
 1. [Overview](#overview)
-2. [Broker top-level element](#broker-top-level-element)
+2. [Docker top-level element](#docker-top-level-element)
+   1. [host](#host)
+3. [Broker top-level element](#broker-top-level-element)
    1. [type](#type)
    2. [RabbitMQ configuration properties](#rabbitmq-configuration-properties)
-3. [Bots top-level element](#bots-top-level-element)
-4. [Bot type object](#bot-type-object)
+4. [Bots top-level element](#bots-top-level-element)
+5. [Bot type object](#bot-type-object)
    1. [image](#image)
    2. [mount](#mount)
    3. [lifecycle](#lifecycle)
@@ -20,8 +22,21 @@
 > BOTICA currently supports both YAML and JSON configuration file formats. This page shows the BOTICA configuration file specification in YAML, which is recommended, although a JSON configuration file would follow this same specification.
 
 You can see the full example configuration files here:
-* [YAML](../blob/main/src/main/resources/config.yml)
-* [JSON](../blob/main/src/main/resources/config.json)
+* [YAML](../blob/main/botica-director/src/main/resources/config.yml)
+* [JSON](../blob/main/botica-director/src/main/resources/config.json)
+
+## Docker top-level element
+The top-level `docker` property allows configuring the docker host URI.
+
+### host
+`host` specifies the docker URI to connect to for deploying the infrastructure. If missing, the default URI for the running OS is chosen.
+```yaml
+docker:
+  host: "unix:///var/run/docker.sock"
+```
+Defaults:
+ - Unix: `unix:///var/run/docker.sock`
+ - Windows: `npipe:////./pipe/docker_engine`
 
 ## Broker top-level element
 The top-level `broker` property specifies the broker type and configuration to use.
