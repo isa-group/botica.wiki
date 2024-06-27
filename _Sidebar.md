@@ -1,1 +1,1 @@
-1. [The BOTICA configuration file](../wiki/The-BOTICA-configuration-file)
+1. [The main configuration file](../wiki/The-main-configuration-file)
