@@ -86,7 +86,7 @@ bots:
 ```
 
 ### mount
-The list of the directories or files from the host system to mount on the file systems of the containers of the bot type. Every mount element specifies the `source` (on the host file system) and the `target` (on the container file system) of the directory or file. If `source` is a directory and does not exist on the host's file system, an empty directory will be created.
+The list of the directories or files from the host system to mount on the file systems of the containers of the bot type. Every mount element specifies the `source` (on the host file system) and the `target` (on the container file system) of the directory or file. If `source` does not exist on the host file system and `createHostPath` is `true` (defaults to `false`), an empty directory will be created.
 ```yaml
 bots:
   bot-name:
@@ -95,6 +95,7 @@ bots:
         target: "path/to/container/file.extension"
       - source: "path/to/host/directory"
         target: "path/to/container/directory"
+        createHostPath: true
 ```
 
 ### publish
