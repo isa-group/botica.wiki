@@ -98,7 +98,7 @@ bots:
 ```
 
 ### publish
-The publish configuration for the bot type.
+The publish configuration for the bot type. If your bot type does not publish any messages, you can skip this section.
 ```yaml
 bots:
   bot-name:
