@@ -70,9 +70,9 @@ port: 5672
 The top-level `bots` property contains all the bot type objects providing their configurations to launch BOTICA.
 ```yaml
 bots:
-  bot-1: {...}
-  bot-2: {...}
-  bot-3: {...}
+  bot_1: {...}
+  bot_2: {...}
+  bot_3: {...}
 ```
 
 ## Bot type object
@@ -80,15 +80,15 @@ bots:
 The container image of the bot type.
 ```yaml
 bots:
-  bot-name:
-    image: "container-image"
+  bot_name:
+    image: "container_image"
 ```
 
 ### mount
 The list of the directories or files from the host system to mount on the file systems of the containers of the bot type. Every mount element specifies the `source` (on the host file system) and the `target` (on the container file system) of the directory or file. If `source` does not exist on the host file system and `createHostPath` is `true` (defaults to `false`), an empty directory will be created.
 ```yaml
 bots:
-  bot-name:
+  bot_name:
     mount:
       - source: "path/to/host/file.extension"
         target: "path/to/container/file.extension"
@@ -101,7 +101,7 @@ bots:
 The publish configuration for the bot type. If your bot type does not publish any messages, you can skip this section.
 ```yaml
 bots:
-  bot-name:
+  bot_name:
     publish:
       key: "publish_key"
       order: "publish_order"
@@ -119,7 +119,7 @@ The type of the lifecycle. Supported values:
 * `proactive`: the bot will run every `period` seconds after `initialDelay` seconds:
 ```yaml
 bots:
-  bot-name:
+  bot_name:
     lifecycle: 
       type: proactive
       initialDelay: 10 # defaults to 0
@@ -129,7 +129,7 @@ bots:
 * `reactive`: the bot will run when it receives a message with the given `order` to one of the specified `keys`.
 ```yaml
 bots:
-  bot-name:
+  bot_name:
     lifecycle: 
       type: reactive
       keys: [ "subscribe_key" ]
@@ -140,18 +140,20 @@ bots:
 The instances of this bot type that BOTICA will deploy.
 ```yaml
 bots:
-  bot-name:
+  bot_name:
     instances:
-      bot-1:
+      bot_1:
         environment:
           - KEY=VALUE
-      bot-2:
+      bot_2:
         lifecycle:
           type: proactive
           initialDelay: 30
           period: 30
         environment:
           - KEY=VALUE
+      bot_3: { }
+      bot_4: { }
 ```
 #### lifecycle
 Option to override the [lifecycle configuration of the bot's type](#lifecycle).
