@@ -12,9 +12,8 @@
    3. [publish](#publish)
    4. [lifecycle](#lifecycle)
    5. [instances](#instances)
-      1. [persistent](#persistent)
-      2. [lifecycle](#lifecycle-1)
-      3. [environment](#environment)
+      1. [lifecycle](#lifecycle-1)
+      2. [environment](#environment)
 
 ## Overview
 > [!NOTE]
