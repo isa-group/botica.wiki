@@ -126,6 +126,7 @@ bots:
       initialDelay: 10 # defaults to 0
       period: 60 # defaults to 1
 ```
+  If `period` is set to `-1`, the action will execute once. The bot will then automatically shut down if there are no active user threads remaining.
 * `reactive`: the bot will run when it receives a message with the given `order` to one of the specified `keys`.
 ```yaml
 bots:
@@ -143,11 +144,9 @@ bots:
   bot-name:
     instances:
       bot-1:
-        persistent: true
         environment:
           - KEY=VALUE
       bot-2:
-        persistent: true
         lifecycle:
           type: proactive
           initialDelay: 30
@@ -155,8 +154,6 @@ bots:
         environment:
           - KEY=VALUE
 ```
-#### persistent
-Whether the bot is persistent or not. A persistent bot will not shut down after the execution of its job. Defaults to `true`.
 #### lifecycle
 Option to override the [lifecycle configuration of the bot's type](#lifecycle).
 #### environment
