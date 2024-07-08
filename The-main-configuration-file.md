@@ -9,10 +9,9 @@
 5. [Bot type object](#bot-type-object)
    1. [image](#image)
    2. [mount](#mount)
-   3. [lifecycle](#lifecycle)
-   4. [publish](#publish)
-   5. [subscribe](#subscribe)
-   6. [instances](#instances)
+   3. [publish](#publish)
+   4. [lifecycle](#lifecycle)
+   5. [instances](#instances)
       1. [persistent](#persistent)
       2. [lifecycle](#lifecycle-1)
       3. [environment](#environment)
@@ -98,6 +97,20 @@ bots:
         target: "path/to/container/directory"
 ```
 
+### publish
+The publish configuration for the bot type.
+```yaml
+bots:
+  bot-name:
+    publish:
+      key: "publish_key"
+      order: "publish_order"
+```
+#### key
+The key of the message that the bot will send after completing its job.
+#### order
+The order that the bot will execute after completing its job.
+
 ### lifecycle
 `lifecycle` specifies how the instaces of this bot type will behave: when they will run and how.
 
@@ -112,35 +125,14 @@ bots:
       initialDelay: 10 # defaults to 0
       period: 60 # defaults to 1
 ```
-* `reactive`: the bot will run when they receive a message with the given `order`.
+* `reactive`: the bot will run when it receives a message with the given `order` to one of the specified `keys`.
 ```yaml
 bots:
   bot-name:
     lifecycle: 
       type: reactive
-      order: "order"
-```
-
-### publish
-The publish configuration for the bot type.
-```yaml
-bots:
-  bot-name:
-    publish:
-      key: "publish-key"
-      order: "publish-order"
-```
-#### key
-The key of the message that the bot will send after completing its job.
-#### order
-The order that the bot will execute after completing its job.
-
-### subscribe
-The list of keys that the bots of this type will subscribe to in order to receive their messages.
-```yaml
-bots:
-  bot-name:
-    subscribe: [ "subscribe-key" ]
+      keys: [ "subscribe_key" ]
+      order: "subscribe_order"
 ```
 
 ### instances
