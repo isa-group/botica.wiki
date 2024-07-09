@@ -135,6 +135,13 @@ bots:
       keys: [ "subscribe_key" ]
       order: "subscribe_order"
 ```
+* `unmanaged`: the image is not a botica bot and manages its own lifecycle. The director will not try to communicate with this container, but it will be connected to the same network as the other bots.
+```yaml
+bots:
+  bot_name:
+    lifecycle: 
+      type: unmanaged
+```
 
 ### instances
 The instances of this bot type that BOTICA will deploy.
