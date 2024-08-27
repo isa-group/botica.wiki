@@ -10,8 +10,9 @@
    1. [image](#image)
    2. [mount](#mount)
    3. [publish](#publish)
-   4. [lifecycle](#lifecycle)
-   5. [instances](#instances)
+   4. [subscribe](#subscribe)
+   5. [lifecycle](#lifecycle)
+   6. [instances](#instances)
       1. [lifecycle](#lifecycle-1)
       2. [environment](#environment)
 
@@ -111,6 +112,25 @@ The key of the message that the bot will send after completing its job.
 #### order
 The order that the bot will execute after completing its job.
 
+### subscribe
+The subscribe configuration defines the keys that a bot type subscribes to. If your bot type does not need to subscribe to any key, you can skip this section.
+```yaml
+bots:
+  bot_name:
+    subscribe:
+      - key: "a_distributed_key"
+        strategy: distributed
+      - key: "another_distributed_key"
+        strategy: distributed
+      - key: "broadcast_key"
+        strategy: broadcast
+```
+#### key
+The key to subscribe to.
+#### strategy
+The strategy defines how orders are delivered to the bots. Defaults to `distributed`.
+`distributed` subscriptions will deliver every new order to only one random instance of the bot type, while `broadcast` subscriptions will deliver every new order to each instance.
+
 ### lifecycle
 `lifecycle` specifies how the instaces of this bot type will behave: when they will run and how.
 
@@ -126,13 +146,12 @@ bots:
       period: 60 # defaults to 1
 ```
   If `period` is set to `-1`, the action will execute once. The bot will then automatically shut down if there are no active user threads remaining.
-* `reactive`: the bot will run when it receives a message with the given `order` to one of the specified `keys`.
+* `reactive`: the bot will run when it receives a message with the given `order` to one of the subscribed `keys`.
 ```yaml
 bots:
   bot_name:
     lifecycle: 
       type: reactive
-      keys: [ "subscribe_key" ]
       order: "subscribe_order"
 ```
 * `unmanaged`: the image is not a botica bot and manages its own lifecycle. The director will not try to communicate with this container, but it will be connected to the same network as the other bots.
